@@ -1,5 +1,7 @@
 import numpy as np
 
+from dl_lib.losses.functional import mse
+
 
 def initialize_weights(low, high, size, seed=0) -> np.ndarray:
     rng = np.random.default_rng(seed)
@@ -7,7 +9,7 @@ def initialize_weights(low, high, size, seed=0) -> np.ndarray:
 
 
 def forward(
-    inputs: np.ndarray, weights: np.ndarray, bias=0.0, activation=None
+        inputs: np.ndarray, weights: np.ndarray, bias=0.0, activation=None
 ) -> np.ndarray:
     if activation is not None:
         return activation(inputs @ weights + bias)
@@ -27,16 +29,22 @@ def numerical_gradient(loss_function, parameters: np.ndarray) -> np.ndarray:
 
 
 def gradient_descent_step(
-    parameters: np.ndarray, gradient: np.ndarray, rate: float
+        parameters: np.ndarray, gradient: np.ndarray, rate: float
 ) -> np.ndarray:
     return parameters - rate * gradient
 
 
 def analytical_gradient(
-    dataset, weights: np.ndarray, bias: float = 0.0, activation=None
+        dataset, weights: np.ndarray, bias: float = 0.0, activation=None
 ):
     x = np.array([pair[0] for pair in dataset]).reshape(-1, 1)
     y = np.array([pair[1] for pair in dataset])
     predictions = forward(x, weights, bias, activation)
     errors = (predictions - y).reshape(-1, 1)
     return 2 * np.mean(x * errors), 2 * np.mean(errors)
+
+
+def dataset_loss(dataset: list[tuple[np.ndarray, float]], targets: np.ndarray, weights: np.ndarray, bias: float = 0., activation=None, loss=mse):
+    x = np.array([x for (x, _) in dataset])
+    predicted_values = forward(x, weights, bias, activation)
+    return loss(targets, predicted_values)
