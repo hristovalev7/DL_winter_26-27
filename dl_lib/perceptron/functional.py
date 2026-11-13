@@ -29,7 +29,7 @@ def numerical_gradient(loss_function, parameters: np.ndarray) -> np.ndarray:
 
 
 def gradient_descent_step(
-        parameters: np.ndarray, gradient: np.ndarray, rate: float
+        parameters: np.ndarray | float, gradient: np.ndarray | float, rate: float
 ) -> np.ndarray:
     return parameters - rate * gradient
 
