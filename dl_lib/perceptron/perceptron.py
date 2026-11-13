@@ -1,3 +1,5 @@
+import numpy as np
+
 from dl_lib.perceptron.functional import initialize_weights
 
 
@@ -10,3 +12,9 @@ class Perceptron:
             self.bias = initialize_weights(low, high, 1, seed)
         else:
             self.bias = 0.
+
+    def forward(self, inputs: np.ndarray):
+        if self.activation is not None:
+            return self.activation(self.weights @ inputs + self.bias)
+
+        return self.weights @ inputs + self.bias
