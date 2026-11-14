@@ -10,3 +10,6 @@ def create_dataset(n):
 
 def and_dataset():
     return [([False, False], False),([False, True], False),([True, False], False),([True, True], True)]
+
+def or_dataset():
+    return [([False, False], False),([False, True], True),([True, False], True),([True, True], True)]
