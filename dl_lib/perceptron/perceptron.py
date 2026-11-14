@@ -13,7 +13,7 @@ class Perceptron:
             self.bias = parameters[number_of_inputs]
         else:
             self.weights = initialize_weights(low, high, number_of_inputs, seed)
-            self.bias = np.array([0.])
+            self.bias = 0.
 
     def forward(self, inputs: np.ndarray):
         if self.activation is not None:

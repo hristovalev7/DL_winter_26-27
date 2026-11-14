@@ -50,7 +50,7 @@ def dataset_loss(dataset, targets: np.ndarray, weights: np.ndarray, bias: float 
     return loss(targets, predicted_values)
 
 
-def dataset_loss_given_bias(dataset, targets: np.ndarray, weights: np.ndarray, activation, bias: np.ndarray, loss=mse):
+def dataset_loss_given_bias(dataset, targets: np.ndarray, weights: np.ndarray, activation, bias: np.ndarray | float, loss=mse):
     x = np.array([x for (x, _) in dataset])
-    predicted_values = forward(x, weights, bias[0], activation)
+    predicted_values = forward(x, weights, bias, activation)
     return loss(targets, predicted_values)
