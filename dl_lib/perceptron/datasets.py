@@ -7,3 +7,6 @@ def create_dataset(n):
     for i in x:
         dataset.append((i, i * 2))
     return dataset
+
+def and_dataset():
+    return [([False, False], False),([False, True], False),([True, False], False),([True, True], True)]
