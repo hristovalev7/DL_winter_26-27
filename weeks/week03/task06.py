@@ -9,7 +9,7 @@ from dl_lib.perceptron.training import train
 def main():
     and_model = Perceptron(2)
     print(f"Initial AND weights {and_model.weights}")
-    result = train(and_model, and_dataset(), 0.001, 100000, 10000)
+    result = train(and_model, and_dataset(), 0.01, 100000, 10000)
     for (epoch, loss) in result:
         print(f"Epoch {epoch}: loss={loss}")
     print(f"AND final weights {and_model.weights}")
