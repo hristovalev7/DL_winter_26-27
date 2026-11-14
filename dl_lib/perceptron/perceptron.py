@@ -7,10 +7,12 @@ class Perceptron:
     def __init__(self, number_of_inputs, low=0., high=1., seed=42, use_bias=False, activation=None):
         self.use_bias = use_bias
         self.activation = activation
-        self.weights = initialize_weights(low, high, number_of_inputs, seed)
         if use_bias:
-            self.bias = initialize_weights(low, high, 1, seed)
+            parameters = initialize_weights(low, high, number_of_inputs + 1, seed)
+            self.weights = parameters[0:number_of_inputs]
+            self.bias = parameters[number_of_inputs]
         else:
+            self.weights = initialize_weights(low, high, number_of_inputs, seed)
             self.bias = np.array([0.])
 
     def forward(self, inputs: np.ndarray):
