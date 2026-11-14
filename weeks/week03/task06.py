@@ -6,7 +6,7 @@ from dl_lib.perceptron.training import train
 
 
 def main():
-    and_model = Perceptron(2)
+    and_model = Perceptron(2, -1, 1)
     print(f"Initial AND weights {and_model.weights}")
     and_model_dataset = and_dataset()
     result = train(and_model, and_model_dataset, 0.01, 100000, 10000)
@@ -16,7 +16,7 @@ def main():
     print("AND gate predictions")
     for (x, y) in and_model_dataset:
         print(f"AND{x[0], x[1]} = {y} -> prediction = {and_model.forward(x)}")
-    or_model = Perceptron(2)
+    or_model = Perceptron(2, -1, 1)
     print(f"Initial OR weights {or_model.weights}")
     or_model_dataset = or_dataset()
     result = train(or_model, or_model_dataset, 0.01, 100000, 10000)
@@ -26,4 +26,3 @@ def main():
     print("OR gate predictions")
     for (x, y) in or_model_dataset:
         print(f"OR{x[0], x[1]} = {y} -> prediction = {or_model.forward(x)}")
-
