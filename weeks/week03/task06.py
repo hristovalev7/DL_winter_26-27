@@ -16,6 +16,7 @@ def main():
     print("AND gate predictions")
     for (x, y) in and_model_dataset:
         print(f"AND{x[0], x[1]} = {y} -> prediction = {and_model.forward(x)}")
+    print()
     or_model = Perceptron(2, -1, 1)
     print(f"Initial OR weights {or_model.weights}")
     or_model_dataset = or_dataset()
