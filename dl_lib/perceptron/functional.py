@@ -41,7 +41,7 @@ def analytical_gradient(
     y = np.array([pair[1] for pair in dataset])
     predictions = forward(x, weights, bias, activation)
     errors = (predictions - y).reshape(-1, 1)
-    return 2 * np.mean(x * errors), 2 * np.mean(errors)
+    return 2 * np.mean(x * errors, axis=0), 2 * np.mean(errors)
 
 
 def dataset_loss(dataset, targets: np.ndarray, weights: np.ndarray, bias: float = 0., activation=None, loss=mse):
