@@ -32,6 +32,8 @@ def main():
         print(f"AND{x[0], x[1]} = {y} -> predicted {and_model_sigmoid.forward(x):.6f}")
     plt.plot(x_sigmoid, y_sigmoid, label="with sigmoid")
 
+    plt.ylabel("MSE loss")
+    plt.xlabel("Epoch")
     plt.grid()
     plt.legend()
     plt.show()
