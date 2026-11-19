@@ -21,6 +21,8 @@ def main():
         print(f"AND{x[0], x[1]} = {y} -> predicted {and_model.forward(x):.6f}")
     plt.plot(x_no_activation, y_no_activation, label="no activation")
 
+    print()
+
     and_model_sigmoid = Perceptron(2, -1, 1, 42, True, sigmoid)
     sigmoid_results = train(and_model_sigmoid, and_model_dataset, learning_rate, epochs, log_every)
     x_sigmoid = [x for (x, _) in sigmoid_results]
