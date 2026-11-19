@@ -37,7 +37,7 @@ def gradient_descent_step(
 def analytical_gradient(
         dataset, weights: np.ndarray, bias: float = 0.0, activation=None, activation_derivative=None, loss="mse"
 ):
-    x = np.array([pair[0] for pair in dataset]).reshape(-1, 1)
+    x = np.array([pair[0] for pair in dataset])
     y = np.array([pair[1] for pair in dataset])
     predictions = forward(x, weights, bias, activation)
     errors = (predictions - y).reshape(-1, 1)
