@@ -9,7 +9,7 @@ from dl_lib.perceptron.training import train
 def main():
     learning_rate = 0.1
     epochs = 100_000
-    log_every = 1_000
+    log_every = 1
     and_model_dataset = and_dataset()
 
     and_model = Perceptron(2, -1, 1, 42, True, None)
