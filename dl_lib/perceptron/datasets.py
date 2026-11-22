@@ -15,3 +15,6 @@ def and_dataset():
 
 def or_dataset():
     return [([0, 0], 0), ([0, 1], 1), ([1, 0], 1), ([1, 1], 1)]
+
+def nand_dataset():
+    return [([0, 0], 1), ([0, 1], 1), ([1, 0], 1), ([1, 1], 0)]
