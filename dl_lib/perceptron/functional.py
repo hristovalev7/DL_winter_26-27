@@ -1,5 +1,7 @@
 import numpy as np
+from pandas.core.reshape import reshape
 
+from dl_lib.activations.functional import sigmoid
 from dl_lib.losses.functional import mse
 
 
@@ -37,11 +39,32 @@ def gradient_descent_step(
 def analytical_gradient(
         dataset, weights: np.ndarray, bias: float = 0.0, activation=None, activation_derivative=None, loss="mse"
 ):
+    if loss == "bce":
+        return _analytical_gradient_bce(dataset, weights, bias, activation)
+    else:
+        return _analytical_gradient(dataset, weights, bias, activation, activation_derivative)
+
+
+def _analytical_gradient(dataset, weights, bias, activation, activation_derivative):
+    x = _inputs_from(dataset)
+    y = np.array([pair[1] for pair in dataset])
+    z = forward(x, weights, bias)
+    predictions = z
+    if activation is not None:
+        predictions = activation(z)
+    errors = (predictions - y)
+    if activation_derivative is not None:
+        errors = errors * activation_derivative(z)
+    errors = errors.reshape(-1, 1)
+    return 2 * np.mean(x * errors, axis=0), 2 * np.mean(errors)
+
+
+def _analytical_gradient_bce(dataset, weights, bias, activation):
     x = _inputs_from(dataset)
     y = np.array([pair[1] for pair in dataset])
     predictions = forward(x, weights, bias, activation)
     errors = (predictions - y).reshape(-1, 1)
-    return 2 * np.mean(x * errors, axis=0), 2 * np.mean(errors)
+    return np.mean(errors * x, axis=0), np.mean(errors)
 
 
 def dataset_loss(dataset, targets: np.ndarray, weights: np.ndarray, bias: float = 0., activation=None, loss=mse):
