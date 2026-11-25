@@ -16,3 +16,7 @@ class Xor:
         assert x.shape == (2,)
         hidden_output = sigmoid(self.hidden_weights @ x + self.hidden_bias)
         return sigmoid(hidden_output @ self.output_weights + self.output_bias)
+
+
+def forward(model: Xor, x1, x2):
+    return model.forward(np.array([x1, x2]))
