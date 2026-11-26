@@ -11,5 +11,6 @@ class SquareNet:
         self.output_bias = weights[hidden_units * 2 + hidden_units]
 
     def forward(self, x):
-        hidden_output = sigmoid(self.hidden_weights * x + self.hidden_bias)
-        return self.output_weights @ hidden_output + self.output_bias
+        x = x.reshape(-1, 1)
+        hidden_output = sigmoid(x * self.hidden_weights + self.hidden_bias)
+        return hidden_output @ self.output_weights + self.output_bias
