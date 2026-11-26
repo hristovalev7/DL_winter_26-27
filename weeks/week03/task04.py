@@ -21,7 +21,7 @@ def loss_function(weights: np.ndarray) -> np.ndarray:
 def main():
     dataset = np.array(create_dataset(6))
     weights = initialize_weights(0, 10, 1, 42)
-    a_gradient = analytical_gradient(dataset, weights)[0]
+    a_gradient = analytical_gradient(dataset, weights)[0][0]
     n_gradient = numerical_gradient(loss_function, weights)[0]
     print(f"Loss: {loss_function(weights)}")
     print(f"Numerical gradient: {n_gradient:.4f}")

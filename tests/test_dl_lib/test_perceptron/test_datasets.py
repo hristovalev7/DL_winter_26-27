@@ -1,5 +1,7 @@
 import unittest
 
+import numpy as np
+
 from dl_lib.perceptron import datasets
 
 
@@ -16,65 +18,77 @@ class TestCreateDataset(unittest.TestCase):
         self.assertEqual(actual, expected)
 
 
-# class TestAndDataset(unittest.TestCase):
-#     def test_when_called_then_returns_the_and_truth_table(self):
-#         # Arrange
-#         expected_targets = [0.0, 0.0, 0.0, 1.0]
-#
-#         # Act
-#         actual = datasets.and_dataset()
-#
-#         # Assert
-#         self.assertEqual([y for _, y in actual], expected_targets)
-#         np.testing.assert_array_equal(
-#             np.array([x for x, _ in actual]),
-#             np.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]]),
-#         )
-#
-#
-# class TestOrDataset(unittest.TestCase):
-#     def test_when_called_then_returns_the_or_truth_table(self):
-#         # Arrange
-#         expected_targets = [0.0, 1.0, 1.0, 1.0]
-#
-#         # Act
-#         actual = datasets.or_dataset()
-#
-#         # Assert
-#         self.assertEqual([y for _, y in actual], expected_targets)
-#         np.testing.assert_array_equal(
-#             np.array([x for x, _ in actual]),
-#             np.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]]),
-#         )
-#
-#
-# class TestNandDataset(unittest.TestCase):
-#     def test_when_called_then_returns_the_nand_truth_table(self):
-#         # Arrange
-#         expected_targets = [1.0, 1.0, 1.0, 0.0]
-#
-#         # Act
-#         actual = datasets.nand_dataset()
-#
-#         # Assert
-#         self.assertEqual([y for _, y in actual], expected_targets)
-#         np.testing.assert_array_equal(
-#             np.array([x for x, _ in actual]),
-#             np.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]]),
-#         )
-#
-#
-# class TestXorDataset(unittest.TestCase):
-#     def test_when_called_then_returns_the_xor_truth_table(self):
-#         # Arrange
-#         expected_targets = [0.0, 1.0, 1.0, 0.0]
-#
-#         # Act
-#         actual = datasets.xor_dataset()
-#
-#         # Assert
-#         self.assertEqual([y for _, y in actual], expected_targets)
-#         np.testing.assert_array_equal(
-#             np.array([x for x, _ in actual]),
-#             np.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]]),
-#         )
+class TestAndDataset(unittest.TestCase):
+    def test_when_called_then_returns_the_and_truth_table(self):
+        # Arrange
+        expected_targets = [0.0, 0.0, 0.0, 1.0]
+
+        # Act
+        actual = datasets.and_dataset()
+
+        # Assert
+        self.assertEqual([y for _, y in actual], expected_targets)
+        np.testing.assert_array_equal(
+            np.array([x for x, _ in actual]),
+            np.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]]),
+        )
+
+
+class TestOrDataset(unittest.TestCase):
+    def test_when_called_then_returns_the_or_truth_table(self):
+        # Arrange
+        expected_targets = [0.0, 1.0, 1.0, 1.0]
+
+        # Act
+        actual = datasets.or_dataset()
+
+        # Assert
+        self.assertEqual([y for _, y in actual], expected_targets)
+        np.testing.assert_array_equal(
+            np.array([x for x, _ in actual]),
+            np.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]]),
+        )
+
+
+class TestNandDataset(unittest.TestCase):
+    def test_when_called_then_returns_the_nand_truth_table(self):
+        # Arrange
+        expected_targets = [1.0, 1.0, 1.0, 0.0]
+
+        # Act
+        actual = datasets.nand_dataset()
+
+        # Assert
+        self.assertEqual([y for _, y in actual], expected_targets)
+        np.testing.assert_array_equal(
+            np.array([x for x, _ in actual]),
+            np.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]]),
+        )
+
+
+class TestXorDataset(unittest.TestCase):
+    def test_when_called_then_returns_the_xor_truth_table(self):
+        # Arrange
+        expected_targets = [0.0, 1.0, 1.0, 0.0]
+
+        # Act
+        actual = datasets.xor_dataset()
+
+        # Assert
+        self.assertEqual([y for _, y in actual], expected_targets)
+        np.testing.assert_array_equal(
+            np.array([x for x, _ in actual]),
+            np.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]]),
+        )
+
+
+class TestSquareDataset(unittest.TestCase):
+    def test_when_called_then_returns_the_squares_of_all_integers_between_eight_and_negative_eight(self):
+        # Arrange
+        expected_targets = [0.0, 1.0, 1.0, 4.0, 4.0, 9.0, 9.0, 16.0, 16.0, 25.0, 25.0, 36.0, 36.0, 49.0, 49.0, 64.0, 64.0]
+
+        # Act
+        actual = datasets.square_dataset()
+
+        # Assert
+        self.assertEqual([y for _, y in actual], expected_targets)
