@@ -77,7 +77,7 @@ class TestDatasetLoss(unittest.TestCase):
         weights = np.array([1.0])
         bias = 0.0
         expected = (
-                5.0 / 3.0
+            5.0 / 3.0
         )  # predictions [0, 1, 2] vs targets [0, 2, 4]: mean((0, 1, 4)) = 5/3
 
         # Act
@@ -89,7 +89,7 @@ class TestDatasetLoss(unittest.TestCase):
         self.assertAlmostEqual(actual, expected)
 
     def test_when_bce_loss_given_then_matches_the_binary_cross_entropy_over_the_dataset(
-            self,
+        self,
     ):
         # Arrange
         dataset = [
@@ -126,10 +126,12 @@ class TestDatasetLoss(unittest.TestCase):
         targets = np.array([y for _, y in dataset])
         weights = np.array([1.0])
         bias = 0.0
-        expected = (5.0 / 3.0)
+        expected = 5.0 / 3.0
 
         # Act
-        actual = functional.dataset_loss(dataset, targets, weights, bias, activation=None)
+        actual = functional.dataset_loss(
+            dataset, targets, weights, bias, activation=None
+        )
 
         # Assert
         self.assertAlmostEqual(actual, expected)
@@ -161,11 +163,11 @@ class TestDatasetLossGivenBias(unittest.TestCase):
 
 class TestNumericalGradient(unittest.TestCase):
     def test_when_called_on_a_quadratic_loss_then_matches_the_analytical_derivative(
-            self,
+        self,
     ):
         # Arrange
         def loss_fn(params: np.ndarray) -> float:
-            return float(np.sum(params ** 2))
+            return float(np.sum(params**2))
 
         params = np.array([3.0, -2.0])
         expected = np.array([6.0, -4.0])
@@ -177,11 +179,11 @@ class TestNumericalGradient(unittest.TestCase):
         np.testing.assert_allclose(actual, expected, atol=1e-4)
 
     def test_when_params_is_two_dimensional_then_gradient_matches_the_analytical_derivative(
-            self,
+        self,
     ):
         # Arrange
         def loss_fn(params: np.ndarray) -> float:
-            return float(np.sum(params ** 2))
+            return float(np.sum(params**2))
 
         params = np.array([[3.0, -2.0], [1.0, 0.5]])
         expected = np.array([[6.0, -4.0], [2.0, 1.0]])
@@ -195,7 +197,7 @@ class TestNumericalGradient(unittest.TestCase):
     def test_when_called_then_leaves_params_unchanged(self):
         # Arrange
         def loss_fn(params: np.ndarray) -> float:
-            return float(np.sum(params ** 2))
+            return float(np.sum(params**2))
 
         params = np.array([3.0, -2.0])
         expected = np.array([3.0, -2.0])
@@ -284,7 +286,7 @@ class TestAnalyticalGradient(unittest.TestCase):
         self.assertAlmostEqual(actual_bias_gradient, expected_bias_gradient, places=4)
 
     def test_when_bce_loss_then_matches_the_numerical_gradient_without_activation_derivative(
-            self,
+        self,
     ):
         # Arrange
         dataset = [

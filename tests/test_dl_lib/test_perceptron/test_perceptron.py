@@ -47,6 +47,7 @@ class TestInit(unittest.TestCase):
         # Assert
         np.testing.assert_array_equal(first.weights, second.weights)
 
+
 class TestForward(unittest.TestCase):
     def test_when_called_then_output_is_finite(self):
         # Arrange

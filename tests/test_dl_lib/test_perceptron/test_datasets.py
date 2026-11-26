@@ -83,9 +83,29 @@ class TestXorDataset(unittest.TestCase):
 
 
 class TestSquareDataset(unittest.TestCase):
-    def test_when_called_then_returns_the_squares_of_all_integers_between_eight_and_negative_eight(self):
+    def test_when_called_then_returns_the_squares_of_all_integers_between_eight_and_negative_eight(
+        self,
+    ):
         # Arrange
-        expected_targets = [0.0, 1.0, 1.0, 4.0, 4.0, 9.0, 9.0, 16.0, 16.0, 25.0, 25.0, 36.0, 36.0, 49.0, 49.0, 64.0, 64.0]
+        expected_targets = [
+            0.0,
+            1.0,
+            1.0,
+            4.0,
+            4.0,
+            9.0,
+            9.0,
+            16.0,
+            16.0,
+            25.0,
+            25.0,
+            36.0,
+            36.0,
+            49.0,
+            49.0,
+            64.0,
+            64.0,
+        ]
 
         # Act
         actual = datasets.square_dataset()

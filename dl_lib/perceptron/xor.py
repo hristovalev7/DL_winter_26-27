@@ -18,7 +18,9 @@ class Xor:
         # print("FORWARD")
         # print(f"output weights {self.output_weights.shape}")
         # print(f"output bias {self.output_bias.shape}")
-        hidden_output = sigmoid(self.hidden_weights @ x + self.hidden_bias.reshape(-1, 1))
+        hidden_output = sigmoid(
+            self.hidden_weights @ x + self.hidden_bias.reshape(-1, 1)
+        )
         # print(f"hidden output {hidden_output.shape}")
         return sigmoid(self.output_weights @ hidden_output + self.output_bias)
 

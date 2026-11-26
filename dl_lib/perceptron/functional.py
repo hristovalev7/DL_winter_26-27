@@ -9,7 +9,7 @@ def initialize_weights(low, high, size, seed=0) -> np.ndarray:
 
 
 def forward(
-        inputs: np.ndarray, weights: np.ndarray, bias=0.0, activation=None
+    inputs: np.ndarray, weights: np.ndarray, bias=0.0, activation=None
 ) -> np.ndarray:
     if activation is not None:
         return activation(inputs @ weights + bias)
@@ -33,18 +33,25 @@ def numerical_gradient(loss_function, parameters: np.ndarray) -> np.ndarray:
 
 
 def gradient_descent_step(
-        parameters: np.ndarray | float, gradient: np.ndarray | float, rate: float
-) -> np.ndarray | float:
+    parameters: np.ndarray, gradient: np.ndarray, rate: float
+) -> np.ndarray:
     return parameters - rate * gradient
 
 
 def analytical_gradient(
-        dataset, weights: np.ndarray, bias: float = 0.0, activation=None, activation_derivative=None, loss="mse"
+    dataset,
+    weights: np.ndarray,
+    bias: float = 0.0,
+    activation=None,
+    activation_derivative=None,
+    loss="mse",
 ):
     if loss == "bce":
         return _analytical_gradient_bce(dataset, weights, bias, activation)
     else:
-        return _analytical_gradient(dataset, weights, bias, activation, activation_derivative)
+        return _analytical_gradient(
+            dataset, weights, bias, activation, activation_derivative
+        )
 
 
 def _analytical_gradient(dataset, weights, bias, activation, activation_derivative):
@@ -54,7 +61,7 @@ def _analytical_gradient(dataset, weights, bias, activation, activation_derivati
     predictions = z
     if activation is not None:
         predictions = activation(z)
-    errors = (predictions - y)
+    errors = predictions - y
     if activation_derivative is not None:
         errors = errors * activation_derivative(z)
     errors = errors.reshape(-1, 1)
@@ -69,13 +76,27 @@ def _analytical_gradient_bce(dataset, weights, bias, activation):
     return np.mean(errors * x, axis=0), np.mean(errors)
 
 
-def dataset_loss(dataset, targets: np.ndarray, weights: np.ndarray, bias: float = 0., activation=None, loss=mse):
+def dataset_loss(
+    dataset,
+    targets: np.ndarray,
+    weights: np.ndarray,
+    bias: float = 0.0,
+    activation=None,
+    loss=mse,
+):
     x = _inputs_from(dataset)
     predicted_values = forward(x, weights, bias, activation)
     return loss(targets, predicted_values)
 
 
-def dataset_loss_given_bias(dataset, targets: np.ndarray, weights: np.ndarray, activation, bias: np.ndarray | float, loss=mse):
+def dataset_loss_given_bias(
+    dataset,
+    targets: np.ndarray,
+    weights: np.ndarray,
+    activation,
+    bias: np.ndarray | float,
+    loss=mse,
+):
     x = _inputs_from(dataset)
     predicted_values = forward(x, weights, bias, activation)
     return loss(targets, predicted_values)

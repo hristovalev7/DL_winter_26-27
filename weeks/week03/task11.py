@@ -2,7 +2,7 @@ import numpy as np
 
 from dl_lib.losses.functional import binary_cross_entropy
 from dl_lib.perceptron.datasets import xor_dataset
-from dl_lib.perceptron.functional import numerical_gradient, gradient_descent_step
+from dl_lib.perceptron.functional import gradient_descent_step, numerical_gradient
 from dl_lib.perceptron.xor import Xor, forward
 
 
@@ -23,26 +23,50 @@ def train(dataset, true_labels, seed, epochs, learning_rate, log_every):
     x0 = np.array([x[0] for (x, _) in dataset])
     x1 = np.array([x[1] for (x, _) in dataset])
 
-    hidden_weight_loss_function = lambda w: hidden_weight_loss(model, x0, x1, true_labels, w)
-    hidden_bias_loss_function = lambda b: hidden_bias_loss(model, x0, x1, true_labels, b)
-    output_weight_loss_function = lambda w: output_weight_loss(model, x0, x1, true_labels, w)
-    output_bias_loss_function = lambda b: output_bias_loss(model, x0, x1, true_labels, b)
+    hidden_weight_loss_function = lambda w: hidden_weight_loss(
+        model, x0, x1, true_labels, w
+    )
+    hidden_bias_loss_function = lambda b: hidden_bias_loss(
+        model, x0, x1, true_labels, b
+    )
+    output_weight_loss_function = lambda w: output_weight_loss(
+        model, x0, x1, true_labels, w
+    )
+    output_bias_loss_function = lambda b: output_bias_loss(
+        model, x0, x1, true_labels, b
+    )
 
     for epoch in range(1, epochs + 1):
-        hidden_weight_gradient = numerical_gradient(hidden_weight_loss_function, model.hidden_weights)
-        hidden_bias_gradient = numerical_gradient(hidden_bias_loss_function, model.hidden_bias)
-        output_weight_gradient = numerical_gradient(output_weight_loss_function, model.output_weights)
-        output_bias_gradient = numerical_gradient(output_bias_loss_function, np.array([model.output_bias]))
+        hidden_weight_gradient = numerical_gradient(
+            hidden_weight_loss_function, model.hidden_weights
+        )
+        hidden_bias_gradient = numerical_gradient(
+            hidden_bias_loss_function, model.hidden_bias
+        )
+        output_weight_gradient = numerical_gradient(
+            output_weight_loss_function, model.output_weights
+        )
+        output_bias_gradient = numerical_gradient(
+            output_bias_loss_function, np.array([model.output_bias])
+        )
 
-        model.hidden_weights = gradient_descent_step(model.hidden_weights, hidden_weight_gradient, learning_rate)
-        model.hidden_bias = gradient_descent_step(model.hidden_bias, hidden_bias_gradient, learning_rate)
-        model.output_weights = gradient_descent_step(model.output_weights, output_weight_gradient, learning_rate)
-        model.output_bias = gradient_descent_step(model.output_bias, output_bias_gradient, learning_rate)[0]
+        model.hidden_weights = gradient_descent_step(
+            model.hidden_weights, hidden_weight_gradient, learning_rate
+        )
+        model.hidden_bias = gradient_descent_step(
+            model.hidden_bias, hidden_bias_gradient, learning_rate
+        )
+        model.output_weights = gradient_descent_step(
+            model.output_weights, output_weight_gradient, learning_rate
+        )
+        model.output_bias = gradient_descent_step(
+            model.output_bias, output_bias_gradient, learning_rate
+        )[0]
         if epoch % log_every == 0:
             print(f"epoch {epoch}: loss={current_loss(model, x0, x1, true_labels):.6f}")
     predictions = forward(model, x0, x1)
     i = 0
-    for (x, y) in dataset:
+    for x, y in dataset:
         print(f"XOR{(x[0], x[1])} = {predictions[i]:.6f}")
         i = i + 1
 
@@ -82,6 +106,7 @@ def output_bias_loss(model: Xor, x0, x1, true_labels, modified_bias):
 def current_loss(model: Xor, x0, x1, true_labels):
     predictions = forward(model, x0, x1)
     return binary_cross_entropy(true_labels, predictions)
+
 
 # def old_current_loss(model: Xor, dataset, true_labels):
 #     predictions = []

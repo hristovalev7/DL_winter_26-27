@@ -15,10 +15,14 @@ def main():
     dataset = nand_dataset()
     x = np.array([x for (x, _) in dataset])
     model = Perceptron(2, -1, 1, 42, True, sigmoid)
-    results = train(model, dataset, learning_rate, epochs, log_every, binary_cross_entropy)
-    for (epoch, loss) in results:
+    results = train(
+        model, dataset, learning_rate, epochs, log_every, binary_cross_entropy
+    )
+    for epoch, loss in results:
         print(f"Epoch {epoch}: loss={loss}")
     print(f"NAND gate - final weights: {model.weights}, bias: {model.bias}")
-    print(f"NAND gate predictions:")
-    for (x, y) in dataset:
-        print(f"NAND{(x[0], x[1])} = {int(not (x[0] and x[1]))} -> predicted {forward(x, model.weights, model.bias, model.activation)}")
+    print("NAND gate predictions:")
+    for x, y in dataset:
+        print(
+            f"NAND{(x[0], x[1])} = {int(not (x[0] and x[1]))} -> predicted {forward(x, model.weights, model.bias, model.activation)}"
+        )
