@@ -13,7 +13,7 @@ def train(model: Perceptron, dataset, learning_rate: float, epochs: int, log_eve
     for epoch in range(1, epochs + 1):
         bias_gradient = 0.
         if model.use_bias:
-            bias_gradient = numerical_gradient(bias_loss, np.array(model.bias))
+            bias_gradient = numerical_gradient(bias_loss, np.array([model.bias]))[0]
         weights_gradient = numerical_gradient(weight_loss, model.weights)
         model.weights = gradient_descent_step(model.weights, weights_gradient, learning_rate)
         if model.use_bias:
