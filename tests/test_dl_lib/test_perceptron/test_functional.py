@@ -2,8 +2,8 @@ import unittest
 
 import numpy as np
 
-from dl_lib.perceptron import functional
 from dl_lib.losses import functional as losses_functional
+from dl_lib.perceptron import functional
 
 
 class TestInitializeWeights(unittest.TestCase):
@@ -116,6 +116,20 @@ class TestDatasetLoss(unittest.TestCase):
             activation=activation,
             loss=losses_functional.binary_cross_entropy,
         )
+
+        # Assert
+        self.assertAlmostEqual(actual, expected)
+
+    def test_when_inputs_are_plain_floats_then_treats_each_as_a_single_feature(self):
+        # Arrange
+        dataset = [(0.0, 0.0), (1.0, 2.0), (2.0, 4.0)]
+        targets = np.array([y for _, y in dataset])
+        weights = np.array([1.0])
+        bias = 0.0
+        expected = (5.0 / 3.0)
+
+        # Act
+        actual = functional.dataset_loss(dataset, targets, weights, bias, activation=None)
 
         # Assert
         self.assertAlmostEqual(actual, expected)
@@ -270,7 +284,7 @@ class TestAnalyticalGradient(unittest.TestCase):
         self.assertAlmostEqual(actual_bias_gradient, expected_bias_gradient, places=4)
 
     def test_when_bce_loss_then_matches_the_numerical_gradient_without_activation_derivative(
-        self,
+            self,
     ):
         # Arrange
         dataset = [
