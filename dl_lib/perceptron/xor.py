@@ -13,9 +13,14 @@ class Xor:
         self.output_bias = parameters[8]
 
     def forward(self, x: np.ndarray):
-        assert x.shape == (2,)
-        hidden_output = sigmoid(self.hidden_weights @ x + self.hidden_bias)
-        return sigmoid(hidden_output @ self.output_weights + self.output_bias)
+        x = np.array(x)
+        x = x.reshape(2, -1)
+        # print("FORWARD")
+        # print(f"output weights {self.output_weights.shape}")
+        # print(f"output bias {self.output_bias.shape}")
+        hidden_output = sigmoid(self.hidden_weights @ x + self.hidden_bias.reshape(-1, 1))
+        # print(f"hidden output {hidden_output.shape}")
+        return sigmoid(self.output_weights @ hidden_output + self.output_bias)
 
 
 def forward(model: Xor, x1, x2):
