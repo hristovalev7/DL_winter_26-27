@@ -1,7 +1,5 @@
 import numpy as np
-from pandas.core.reshape import reshape
 
-from dl_lib.activations.functional import sigmoid
 from dl_lib.losses.functional import mse
 
 
@@ -22,7 +20,7 @@ def numerical_gradient(loss_function, parameters: np.ndarray) -> np.ndarray:
     # За 1000000 път ме спъва така че нека fail-ва loudly
     assert isinstance(parameters, np.ndarray), "parameters needs to be a numpy array!"
     assert parameters.ndim >= 1, "parameters shouldn't be a scalar"
-    
+
     epsilon = 1e-5
     gradient = np.zeros_like(parameters)
     for i in range(parameters.size):
