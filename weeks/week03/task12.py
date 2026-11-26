@@ -33,7 +33,11 @@ def main():
             print(f"epoch {epoch}: loss={current_loss(model, inputs, true_values)}")
 
     for (x, y) in dataset:
-        print(f"model({x}) = {model.forward(np.array([x]))} (x^2 = {y})")
+        print(f"model({x}) = {model.forward(np.array([x]))[0]:.2f} (x^2 = {y})")
+
+    # 69.02
+    print(f"model(12)={model.forward(np.array(12))[0]:.2f}")
+    print(f"model(25)={model.forward(np.array(12))[0]:.2f}")
 
 
 def hidden_weights_loss(model: SquareNet, inputs, true_values, nudged_weights):
