@@ -24,14 +24,18 @@ def draw_dot(root: Value):
     (nodes, edges) = trace(root)
     for node in nodes:
         node_name = str(id(node))
-        dot.node(name=node_name, label=f"{{ {node.label} | data: {node.data:.4f} | grad: {node.grad:.4f} }}", shape="record")
+        dot.node(
+            name=node_name,
+            label=f"{{ {node.label} | data: {node.data:.4f} | grad: {node.grad:.4f} }}",
+            shape="record",
+        )
 
         if node._op:
             op_node_name = node_name + node._op
             dot.node(name=op_node_name, label=node._op)
             dot.edge(op_node_name, node_name)
 
-    for (child, parent) in edges:
+    for child, parent in edges:
         child_name = str(id(child))
         parent_name = str(id(parent))
         op_node_name = parent_name + parent._op

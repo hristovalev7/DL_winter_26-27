@@ -13,4 +13,3 @@ def main():
     print(e)
     print(f"e._op = {e._op}")
     print(f"e._prev = {e._prev}")
-

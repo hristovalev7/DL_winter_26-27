@@ -151,6 +151,7 @@ class TestF1Score(unittest.TestCase):
         # Assert
         self.assertEqual(actual, expected)
 
+
 # class TestPixelAccuracy(unittest.TestCase):
 #     def test_when_predictions_match_exactly_then_accuracy_is_1(self):
 #         # Arrange

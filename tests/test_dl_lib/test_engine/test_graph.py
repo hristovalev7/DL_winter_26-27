@@ -5,9 +5,7 @@ from dl_lib.engine.value import Value
 
 
 class TestTrace(unittest.TestCase):
-
-    def test_when_called_on_leaf_then_returns_only_that_node_and_no_edges(
-            self):
+    def test_when_called_on_leaf_then_returns_only_that_node_and_no_edges(self):
         # Arrange
         a = Value(2.0)
         expected_nodes = {a}
@@ -56,9 +54,9 @@ class TestTrace(unittest.TestCase):
 
 
 class TestDrawDot(unittest.TestCase):
-
     def test_when_called_on_expression_then_renders_a_record_node_per_value_and_an_op_node_per_operation(
-            self):
+        self,
+    ):
         # Arrange
         a = Value(2.0, label="a")
         b = Value(-3.0, label="b")
@@ -79,8 +77,7 @@ class TestDrawDot(unittest.TestCase):
         self.assertIn(expected_c_record, source)
         self.assertEqual(source.count('label="+"'), expected_op_count)
 
-    def test_when_called_on_leaf_then_renders_only_one_record_node_and_no_op_node(
-            self):
+    def test_when_called_on_leaf_then_renders_only_one_record_node_and_no_op_node(self):
         # Arrange
         a = Value(2.0, label="a")
         expected_a_record = "{ a | data: 2.0000 | grad: 0.0000 }"

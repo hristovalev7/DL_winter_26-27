@@ -4,7 +4,6 @@ from dl_lib.engine.value import Value
 
 
 class TestInit(unittest.TestCase):
-
     def test_when_constructed_with_data_then_stores_it(self):
         # Arrange
         expected = 2.0
@@ -15,8 +14,7 @@ class TestInit(unittest.TestCase):
         # Assert
         self.assertEqual(actual, expected)
 
-    def test_when_constructed_without_label_then_label_defaults_to_empty_string(
-            self):
+    def test_when_constructed_without_label_then_label_defaults_to_empty_string(self):
         # Arrange
         expected = ""
 
@@ -48,7 +46,6 @@ class TestInit(unittest.TestCase):
 
 
 class TestRepr(unittest.TestCase):
-
     def test_when_printed_then_shows_data(self):
         # Arrange
         value = Value(2.0)
@@ -73,7 +70,6 @@ class TestRepr(unittest.TestCase):
 
 
 class TestAdd(unittest.TestCase):
-
     def test_when_two_values_added_then_data_is_sum(self):
         # Arrange
         a = Value(2.0)
@@ -112,6 +108,8 @@ class TestAdd(unittest.TestCase):
     #     self.assertEqual(actual, expected)
     #
     #
+
+
 # class TestRAdd(unittest.TestCase):
 #
 #     def test_when_float_added_to_value_then_data_is_sum(self):
@@ -127,7 +125,6 @@ class TestAdd(unittest.TestCase):
 #
 #
 class TestMul(unittest.TestCase):
-
     def test_when_two_values_multiplied_then_data_is_product(self):
         # Arrange
         a = Value(2.0)
@@ -140,8 +137,7 @@ class TestMul(unittest.TestCase):
         # Assert
         self.assertEqual(actual, expected)
 
-    def test_when_two_values_multiplied_then_result_tracks_operands_and_op(
-            self):
+    def test_when_two_values_multiplied_then_result_tracks_operands_and_op(self):
         # Arrange
         a = Value(2.0)
         b = Value(-3.0)
@@ -162,11 +158,13 @@ class TestMul(unittest.TestCase):
     #
     #     # Act
     #     actual = (a * 3.0).data
-    # 
+    #
     #     # Assert
     #     self.assertEqual(actual, expected)
     #
     #
+
+
 # class TestRMul(unittest.TestCase):
 #
 #     def test_when_float_multiplied_by_value_then_data_is_product(self):
