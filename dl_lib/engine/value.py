@@ -9,14 +9,14 @@ class Value:
 
     def __add__(self, other):
         result = Value(self.data + other.data)
-        result._prev.add(self.data)
-        result._prev.add(other.data)
+        result._prev.add(self)
+        result._prev.add(other)
         result._op = "+"
         return result
 
     def __mul__(self, other):
         result = Value(self.data * other.data)
-        result._prev.add(self.data)
-        result._prev.add(other.data)
+        result._prev.add(self)
+        result._prev.add(other)
         result._op = "*"
         return result
