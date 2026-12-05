@@ -24,7 +24,7 @@ def draw_dot(root: Value):
     (nodes, edges) = trace(root)
     for node in nodes:
         node_name = str(id(node))
-        dot.node(name=node_name, label=f"{{ {node.label} | data: {node.data:.4f} | grad: {node.grad:.4f}}}", shape="record")
+        dot.node(name=node_name, label=f"{{ {node.label} | data: {node.data:.4f} | grad: {node.grad:.4f} }}", shape="record")
 
         if node._op:
             op_node_name = node_name + node._op
