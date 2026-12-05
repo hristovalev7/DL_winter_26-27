@@ -1,0 +1,40 @@
+import graphviz
+
+from dl_lib.engine.value import Value
+
+
+def trace(root: Value) -> tuple[set[Value], set[tuple[Value, Value]]]:
+    nodes = set()
+    edges = set()
+    _dfs(root, nodes, edges)
+    return nodes, edges
+
+
+def _dfs(node: Value, nodes: set[Value], edges: set[tuple[Value, Value]]) -> None:
+    if node in nodes:
+        return
+    nodes.add(node)
+    for child in node._prev:
+        edges.add((child, node))
+        _dfs(child, nodes, edges)
+
+
+def draw_dot(root: Value):
+    dot = graphviz.Digraph(graph_attr={"rankdir": "LR"})
+    (nodes, edges) = trace(root)
+    for node in nodes:
+        node_name = str(id(node))
+        dot.node(name=node_name, label=f"data: {node.data}", shape="record")
+
+        if node._op:
+            op_node_name = node_name + node._op
+            dot.node(name=op_node_name, label=node._op)
+            dot.edge(op_node_name, node_name)
+
+    for (child, parent) in edges:
+        child_name = str(id(child))
+        parent_name = str(id(parent))
+        op_node_name = parent_name + parent._op
+        dot.edge(child_name, op_node_name)
+
+    return dot
