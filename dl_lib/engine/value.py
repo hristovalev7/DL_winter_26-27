@@ -17,6 +17,8 @@ class Value:
         return f"Value(data={self.data})"
 
     def __add__(self, other):
+        if not isinstance(other, Value):
+            other = Value(other)
         result = Value(self.data + other.data)
         result._prev.add(self)
         result._prev.add(other)
@@ -57,7 +59,7 @@ class Value:
         result._prev = {self}
 
         def backward_tanh():
-            self.grad = self.grad + (1 - result.data**2) * result.grad
+            self.grad = self.grad + (1 - result.data ** 2) * result.grad
 
         result._backward = backward_tanh
         return result

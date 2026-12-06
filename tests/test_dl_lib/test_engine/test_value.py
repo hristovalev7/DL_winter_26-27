@@ -96,18 +96,16 @@ class TestAdd(unittest.TestCase):
         self.assertEqual(out._prev, expected_prev)
         self.assertEqual(out._op, expected_op)
 
-    # def test_when_value_added_to_float_then_data_is_sum(self):
-    #     # Arrange
-    #     a = Value(2.0)
-    #     expected = 5.0
-    #
-    #     # Act
-    #     actual = (a + 3.0).data
-    #
-    #     # Assert
-    #     self.assertEqual(actual, expected)
-    #
-    #
+    def test_when_value_added_to_float_then_data_is_sum(self):
+        # Arrange
+        a = Value(2.0)
+        expected = 5.0
+
+        # Act
+        actual = (a + 3.0).data
+
+        # Assert
+        self.assertEqual(actual, expected)
 
 
 class TestRAdd(unittest.TestCase):
@@ -205,7 +203,7 @@ class TestTanh(unittest.TestCase):
 
 class TestBackward(unittest.TestCase):
     def test_when_called_on_sum_of_distinct_values_then_each_operand_gets_gradient_one(
-        self,
+            self,
     ):
         # Arrange
         a = Value(2.0)
@@ -235,7 +233,7 @@ class TestBackward(unittest.TestCase):
         self.assertEqual(c.grad, expected)
 
     def test_when_called_on_product_of_distinct_values_then_each_operand_gets_the_others_data(
-        self,
+            self,
     ):
         # Arrange
         a = Value(2.0)
@@ -283,7 +281,7 @@ class TestPow(unittest.TestCase):
         expected = 8.0
 
         # Act
-        actual = (a**3.0).data
+        actual = (a ** 3.0).data
 
         # Assert
         self.assertEqual(actual, expected)
@@ -291,8 +289,8 @@ class TestPow(unittest.TestCase):
     def test_when_backward_called_then_operand_gradient_matches_power_rule(self):
         # Arrange
         a = Value(2.0)
-        out = a**3.0
-        expected = 3.0 * 2.0**2.0
+        out = a ** 3.0
+        expected = 3.0 * 2.0 ** 2.0
 
         # Act
         out.backward()
