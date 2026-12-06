@@ -62,6 +62,18 @@ class Value:
         result._backward = backward_tanh
         return result
 
+    def __pow__(self, power):
+        data = pow(self.data, power)
+        result = Value(data)
+        result._op = "**"
+        result._prev = {self}
+
+        def backward_pow():
+            self.grad = self.grad + power * pow(self.data, power - 1)
+
+        self._backward = backward_pow
+        return result
+
     def backward(self):
         self.grad = 1.0
         nodes = top_sort(self)
