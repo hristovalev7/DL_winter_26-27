@@ -49,7 +49,7 @@ class Value:
         result._prev = {self}
 
         def backward_tanh():
-            self.grad = (1 - result.data ** 2) * result.grad
+            self.grad = self.grad + (1 - result.data ** 2) * result.grad
 
         result._backward = backward_tanh
         return result
