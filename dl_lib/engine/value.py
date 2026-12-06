@@ -78,6 +78,9 @@ class Value:
         self._backward = backward_pow
         return result
 
+    def __truediv__(self, other):
+        return self * (other ** -1)
+
     def backward(self):
         self.grad = 1.0
         nodes = top_sort(self)
