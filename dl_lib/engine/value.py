@@ -46,6 +46,10 @@ class Value:
         result._backward = backward_mul
         return result
 
+    def __rmul__(self, other: float):
+        other_value = Value(other)
+        return self * other_value
+
     def tanh(self):
         data = tanh(np.array([self.data]))
         result = Value(data[0])

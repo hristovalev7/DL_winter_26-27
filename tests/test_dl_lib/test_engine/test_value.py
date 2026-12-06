@@ -165,20 +165,20 @@ class TestMul(unittest.TestCase):
     #
 
 
-# class TestRMul(unittest.TestCase):
-#
-#     def test_when_float_multiplied_by_value_then_data_is_product(self):
-#         # Arrange
-#         a = Value(2.0)
-#         expected = 6.0
-#
-#         # Act
-#         actual = (3.0 * a).data
-#
-#         # Assert
-#         self.assertEqual(actual, expected)
-#
-#
+class TestRMul(unittest.TestCase):
+
+    def test_when_float_multiplied_by_value_then_data_is_product(self):
+        # Arrange
+        a = Value(2.0)
+        expected = 6.0
+
+        # Act
+        actual = (3.0 * a).data
+
+        # Assert
+        self.assertEqual(actual, expected)
+
+
 class TestTanh(unittest.TestCase):
     def test_when_called_then_data_matches_hand_calculation(self):
         # Arrange
