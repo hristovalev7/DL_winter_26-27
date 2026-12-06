@@ -49,7 +49,7 @@ class Value:
         result._prev = {self}
 
         def backward_tanh():
-            self.grad = 1 - tanh(np.array([self.data]))[0] ** 2
+            self.grad = (1 - tanh(np.array([self.data]))[0] ** 2) * result.grad
 
         result._backward = backward_tanh
         return result
