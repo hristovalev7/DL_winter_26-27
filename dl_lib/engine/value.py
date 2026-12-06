@@ -27,4 +27,7 @@ class Value:
         return result
 
     def tanh(self):
-        return Value(tanh(self.data))
+        result = Value(tanh(self.data))
+        result._op = "tanh"
+        result._prev = {self}
+        return result
