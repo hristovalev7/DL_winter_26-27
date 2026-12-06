@@ -205,37 +205,36 @@ class TestTanh(unittest.TestCase):
         self.assertEqual(out._op, expected_op)
 
 
-# class TestBackward(unittest.TestCase):
-#
-#     def test_when_called_on_sum_of_distinct_values_then_each_operand_gets_gradient_one(
-#         self, ):
-#         # Arrange
-#         a = Value(2.0)
-#         b = Value(-3.0)
-#         c = a + b
-#         expected_a_grad = 1.0
-#         expected_b_grad = 1.0
-#
-#         # Act
-#         c.backward()
-#
-#         # Assert
-#         self.assertEqual(a.grad, expected_a_grad)
-#         self.assertEqual(b.grad, expected_b_grad)
-#
-#     def test_when_called_then_root_gradient_is_one(self):
-#         # Arrange
-#         a = Value(2.0)
-#         b = Value(-3.0)
-#         c = a + b
-#         expected = 1.0
-#
-#         # Act
-#         c.backward()
-#
-#         # Assert
-#         self.assertEqual(c.grad, expected)
-#
+class TestBackward(unittest.TestCase):
+
+    def test_when_called_on_sum_of_distinct_values_then_each_operand_gets_gradient_one(self):
+        # Arrange
+        a = Value(2.0)
+        b = Value(-3.0)
+        c = a + b
+        expected_a_grad = 1.0
+        expected_b_grad = 1.0
+
+        # Act
+        c.backward()
+
+        # Assert
+        self.assertEqual(a.grad, expected_a_grad)
+        self.assertEqual(b.grad, expected_b_grad)
+
+    def test_when_called_then_root_gradient_is_one(self):
+        # Arrange
+        a = Value(2.0)
+        b = Value(-3.0)
+        c = a + b
+        expected = 1.0
+
+        # Act
+        c.backward()
+
+        # Assert
+        self.assertEqual(c.grad, expected)
+
 #     def test_when_called_on_product_of_distinct_values_then_each_operand_gets_the_others_data(
 #         self, ):
 #         # Arrange
