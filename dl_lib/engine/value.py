@@ -88,7 +88,7 @@ class Value:
         result._prev = {self}
 
         def backward_exp():
-            self.grad = self.grad + exponent
+            self.grad = self.grad + exponent * result.grad
 
         result._backward = backward_exp
         return result
