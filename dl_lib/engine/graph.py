@@ -6,17 +6,17 @@ from dl_lib.engine.value import Value
 def trace(root: Value) -> tuple[set[Value], set[tuple[Value, Value]]]:
     nodes = set()
     edges = set()
-    _dfs(root, nodes, edges)
+    _dfs_trace(root, nodes, edges)
     return nodes, edges
 
 
-def _dfs(node: Value, nodes: set[Value], edges: set[tuple[Value, Value]]) -> None:
+def _dfs_trace(node: Value, nodes: set[Value], edges: set[tuple[Value, Value]]) -> None:
     if node in nodes:
         return
     nodes.add(node)
     for child in node._prev:
         edges.add((child, node))
-        _dfs(child, nodes, edges)
+        _dfs_trace(child, nodes, edges)
 
 
 def draw_dot(root: Value):
