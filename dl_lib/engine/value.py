@@ -75,7 +75,7 @@ class Value:
         def backward_pow():
             self.grad = self.grad + power * pow(self.data, power - 1) * result.grad
 
-        self._backward = backward_pow
+        result._backward = backward_pow
         return result
 
     def __truediv__(self, other):
