@@ -111,7 +111,6 @@ class TestAdd(unittest.TestCase):
 
 
 class TestRAdd(unittest.TestCase):
-
     def test_when_float_added_to_value_then_data_is_sum(self):
         # Arrange
         a = Value(2.0)
@@ -166,7 +165,6 @@ class TestMul(unittest.TestCase):
 
 
 class TestRMul(unittest.TestCase):
-
     def test_when_float_multiplied_by_value_then_data_is_product(self):
         # Arrange
         a = Value(2.0)
@@ -279,9 +277,7 @@ class TestBackward(unittest.TestCase):
 
 
 class TestPow(unittest.TestCase):
-
-    def test_when_raised_to_float_power_then_data_matches_hand_calculation(
-            self):
+    def test_when_raised_to_float_power_then_data_matches_hand_calculation(self):
         # Arrange
         a = Value(2.0)
         expected = 8.0
@@ -292,8 +288,7 @@ class TestPow(unittest.TestCase):
         # Assert
         self.assertEqual(actual, expected)
 
-    def test_when_backward_called_then_operand_gradient_matches_power_rule(
-            self):
+    def test_when_backward_called_then_operand_gradient_matches_power_rule(self):
         # Arrange
         a = Value(2.0)
         out = a**3.0
