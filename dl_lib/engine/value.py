@@ -49,5 +49,3 @@ class Value:
         nodes.reverse()
         for node in nodes:
             node._backward()
-
-
