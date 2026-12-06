@@ -1,6 +1,7 @@
 import numpy as np
 
 from dl_lib.activations.functional import tanh
+from dl_lib.engine.graph import top_sort
 
 
 class Value:
@@ -41,3 +42,12 @@ class Value:
         result._op = "tanh"
         result._prev = {self}
         return result
+
+    def backward(self):
+        self.grad = 1.0
+        nodes = top_sort(self)
+        nodes.reverse()
+        for node in nodes:
+            node._backward()
+
+
