@@ -69,7 +69,7 @@ class Value:
         result._prev = {self}
 
         def backward_pow():
-            self.grad = self.grad + power * pow(self.data, power - 1)
+            self.grad = self.grad + power * pow(self.data, power - 1) * result.grad
 
         self._backward = backward_pow
         return result
