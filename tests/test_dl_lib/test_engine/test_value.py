@@ -148,18 +148,18 @@ class TestMul(unittest.TestCase):
         self.assertEqual(out._prev, expected_prev)
         self.assertEqual(out._op, expected_op)
 
-    # def test_when_value_multiplied_by_float_then_data_is_product(self):
-    #     # Arrange
-    #     a = Value(2.0)
-    #     expected = 6.0
-    #
-    #     # Act
-    #     actual = (a * 3.0).data
-    #
-    #     # Assert
-    #     self.assertEqual(actual, expected)
-    #
-    #
+    def test_when_value_multiplied_by_float_then_data_is_product(self):
+        # Arrange
+        a = Value(2.0)
+        expected = 6.0
+
+        # Act
+        actual = (a * 3.0).data
+
+        # Assert
+        self.assertEqual(actual, expected)
+
+
 
 
 class TestRMul(unittest.TestCase):

@@ -36,6 +36,8 @@ class Value:
         return self + other_value
 
     def __mul__(self, other):
+        if not isinstance(other, Value):
+            other = Value(other)
         result = Value(self.data * other.data)
         result._prev.add(self)
         result._prev.add(other)
