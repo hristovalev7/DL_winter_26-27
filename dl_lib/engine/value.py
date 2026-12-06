@@ -1,3 +1,6 @@
+from dl_lib.activations.functional import tanh
+
+
 class Value:
     def __init__(self, data: float, label: str = "", grad: float = 0.0):
         self.data = data
@@ -22,3 +25,6 @@ class Value:
         result._prev.add(other)
         result._op = "*"
         return result
+
+    def tanh(self):
+        return Value(tanh(self.data))
