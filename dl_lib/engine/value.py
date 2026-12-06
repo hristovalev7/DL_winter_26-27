@@ -1,3 +1,5 @@
+import numpy as np
+
 from dl_lib.activations.functional import tanh
 
 
@@ -27,7 +29,8 @@ class Value:
         return result
 
     def tanh(self):
-        result = Value(tanh(self.data))
+        data = tanh(np.array([self.data]))
+        result = Value(data[0])
         result._op = "tanh"
         result._prev = {self}
         return result
