@@ -10,6 +10,7 @@ class Value:
         self._op = ""
         self.label = label
         self.grad = grad
+        self._backward = lambda: None
 
     def __repr__(self) -> str:
         return f"Value(data={self.data})"
@@ -19,6 +20,12 @@ class Value:
         result._prev.add(self)
         result._prev.add(other)
         result._op = "+"
+
+        def backward_add():
+            self.grad = result.grad
+            other.grad = result.grad
+
+        result._backward = backward_add
         return result
 
     def __mul__(self, other):
