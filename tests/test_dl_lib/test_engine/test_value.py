@@ -110,20 +110,20 @@ class TestAdd(unittest.TestCase):
     #
 
 
-# class TestRAdd(unittest.TestCase):
-#
-#     def test_when_float_added_to_value_then_data_is_sum(self):
-#         # Arrange
-#         a = Value(2.0)
-#         expected = 5.0
-#
-#         # Act
-#         actual = (3.0 + a).data
-#
-#         # Assert
-#         self.assertEqual(actual, expected)
-#
-#
+class TestRAdd(unittest.TestCase):
+
+    def test_when_float_added_to_value_then_data_is_sum(self):
+        # Arrange
+        a = Value(2.0)
+        expected = 5.0
+
+        # Act
+        actual = (3.0 + a).data
+
+        # Assert
+        self.assertEqual(actual, expected)
+
+
 class TestMul(unittest.TestCase):
     def test_when_two_values_multiplied_then_data_is_product(self):
         # Arrange
