@@ -61,7 +61,7 @@ class Value:
         result._prev = {self}
 
         def backward_tanh():
-            self.grad = self.grad + (1 - result.data**2) * result.grad
+            self.grad = self.grad + (1 - result.data ** 2) * result.grad
 
         result._backward = backward_tanh
         return result
@@ -79,15 +79,16 @@ class Value:
         return result
 
     def __truediv__(self, other):
-        return self * (other**-1)
+        return self * (other ** -1)
 
     def exp(self):
-        result = Value(np.e**self.data)
+        exponent = np.exp(self.data)
+        result = Value(exponent)
         result._op = "exp"
         result._prev = {self}
 
         def backward_exp():
-            self.grad = self.grad + np.e**self.data
+            self.grad = self.grad + exponent
 
         result._backward = backward_exp
         return result

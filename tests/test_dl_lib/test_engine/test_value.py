@@ -160,8 +160,6 @@ class TestMul(unittest.TestCase):
         self.assertEqual(actual, expected)
 
 
-
-
 class TestRMul(unittest.TestCase):
     def test_when_float_multiplied_by_value_then_data_is_product(self):
         # Arrange
@@ -203,7 +201,7 @@ class TestTanh(unittest.TestCase):
 
 class TestBackward(unittest.TestCase):
     def test_when_called_on_sum_of_distinct_values_then_each_operand_gets_gradient_one(
-            self,
+        self,
     ):
         # Arrange
         a = Value(2.0)
@@ -233,7 +231,7 @@ class TestBackward(unittest.TestCase):
         self.assertEqual(c.grad, expected)
 
     def test_when_called_on_product_of_distinct_values_then_each_operand_gets_the_others_data(
-            self,
+        self,
     ):
         # Arrange
         a = Value(2.0)
@@ -281,7 +279,7 @@ class TestPow(unittest.TestCase):
         expected = 8.0
 
         # Act
-        actual = (a ** 3.0).data
+        actual = (a**3.0).data
 
         # Assert
         self.assertEqual(actual, expected)
@@ -289,8 +287,8 @@ class TestPow(unittest.TestCase):
     def test_when_backward_called_then_operand_gradient_matches_power_rule(self):
         # Arrange
         a = Value(2.0)
-        out = a ** 3.0
-        expected = 3.0 * 2.0 ** 2.0
+        out = a**3.0
+        expected = 3.0 * 2.0**2.0
 
         # Act
         out.backward()
@@ -300,9 +298,7 @@ class TestPow(unittest.TestCase):
 
 
 class TestTrueDiv(unittest.TestCase):
-
-    def test_when_value_divided_by_float_then_data_matches_hand_calculation(
-            self):
+    def test_when_value_divided_by_float_then_data_matches_hand_calculation(self):
         # Arrange
         a = Value(6.0)
         expected = 3.0
@@ -313,8 +309,7 @@ class TestTrueDiv(unittest.TestCase):
         # Assert
         self.assertEqual(actual, expected)
 
-    def test_when_value_divided_by_value_then_data_matches_hand_calculation(
-            self):
+    def test_when_value_divided_by_value_then_data_matches_hand_calculation(self):
         # Arrange
         a = Value(6.0)
         b = Value(2.0)
@@ -328,7 +323,6 @@ class TestTrueDiv(unittest.TestCase):
 
 
 class TestExp(unittest.TestCase):
-
     def test_when_called_then_data_matches_hand_calculation(self):
         # Arrange
         a = Value(0.0)
@@ -340,8 +334,7 @@ class TestExp(unittest.TestCase):
         # Assert
         self.assertEqual(actual, expected)
 
-    def test_when_backward_called_then_operand_gradient_equals_its_own_result(
-            self):
+    def test_when_backward_called_then_operand_gradient_equals_its_own_result(self):
         # Arrange
         a = Value(2.0)
         out = a.exp()
