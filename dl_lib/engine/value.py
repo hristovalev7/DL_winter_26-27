@@ -23,8 +23,8 @@ class Value:
         result._op = "+"
 
         def backward_add():
-            self.grad = result.grad
-            other.grad = result.grad
+            self.grad = self.grad + result.grad
+            other.grad = other.grad + result.grad
 
         result._backward = backward_add
         return result
@@ -49,7 +49,7 @@ class Value:
         result._prev = {self}
 
         def backward_tanh():
-            self.grad = (1 - result.data**2) * result.grad
+            self.grad = (1 - result.data ** 2) * result.grad
 
         result._backward = backward_tanh
         return result

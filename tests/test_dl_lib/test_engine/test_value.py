@@ -207,7 +207,7 @@ class TestTanh(unittest.TestCase):
 
 class TestBackward(unittest.TestCase):
     def test_when_called_on_sum_of_distinct_values_then_each_operand_gets_gradient_one(
-        self,
+            self,
     ):
         # Arrange
         a = Value(2.0)
@@ -237,7 +237,7 @@ class TestBackward(unittest.TestCase):
         self.assertEqual(c.grad, expected)
 
     def test_when_called_on_product_of_distinct_values_then_each_operand_gets_the_others_data(
-        self,
+            self,
     ):
         # Arrange
         a = Value(2.0)
@@ -265,21 +265,18 @@ class TestBackward(unittest.TestCase):
         # Assert
         self.assertAlmostEqual(a.grad, expected)
 
-    # def test_when_value_is_reused_then_its_gradient_accumulates_across_every_use(
-    #         self):
-    #     # Arrange
-    #     a = Value(3.0)
-    #     b = a + a
-    #     expected = 2.0
-    #
-    #     # Act
-    #     b.backward()
-    #
-    #     # Assert
-    #     self.assertEqual(a.grad, expected)
-    #
-    #
+    def test_when_value_is_reused_then_its_gradient_accumulates_across_every_use(
+            self):
+        # Arrange
+        a = Value(3.0)
+        b = a + a
+        expected = 2.0
 
+        # Act
+        b.backward()
+
+        # Assert
+        self.assertEqual(a.grad, expected)
 
 # class TestPow(unittest.TestCase):
 #
