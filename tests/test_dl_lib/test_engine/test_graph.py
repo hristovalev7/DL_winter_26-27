@@ -94,7 +94,6 @@ class TestDrawDot(unittest.TestCase):
 
 
 class TestTopSort(unittest.TestCase):
-
     def test_when_called_on_leaf_then_returns_only_that_node(self):
         # Arrange
         a = Value(2.0)
@@ -106,8 +105,7 @@ class TestTopSort(unittest.TestCase):
         # Assert
         self.assertEqual(actual, expected)
 
-    def test_when_called_on_expression_then_every_operand_precedes_its_result(
-            self):
+    def test_when_called_on_expression_then_every_operand_precedes_its_result(self):
         # Arrange
         a = Value(2.0)
         b = Value(-3.0)
