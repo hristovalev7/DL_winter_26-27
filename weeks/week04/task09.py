@@ -1,3 +1,5 @@
+import numpy as np
+
 from dl_lib.activations.functional import tanh
 from dl_lib.engine.graph import draw_dot
 from dl_lib.engine.value import Value
@@ -25,7 +27,7 @@ def main():
     o.label = "o"
 
     o.grad = 1.0
-    logit.grad = 1 - tanh(logit.data) ** 2
+    logit.grad = 1 - tanh(np.array([logit.data]))[0] ** 2
     b.grad = logit.grad
     z21.grad = logit.grad
     z12.grad = z21.grad
