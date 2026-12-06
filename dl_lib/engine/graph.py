@@ -1,6 +1,11 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import graphviz
 
-from dl_lib.engine.value import Value
+if TYPE_CHECKING:
+    from dl_lib.engine.value import Value
 
 
 def trace(root: Value) -> tuple[set[Value], set[tuple[Value, Value]]]:
