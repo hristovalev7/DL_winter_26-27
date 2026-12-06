@@ -81,6 +81,17 @@ class Value:
     def __truediv__(self, other):
         return self * (other ** -1)
 
+    def exp(self):
+        result = Value(np.e ** self.data)
+        result._op = "exp"
+        result._prev = {self}
+
+        def backward_exp():
+            self.grad = self.grad + np.e ** self.data
+
+        result._backward = backward_exp
+        return result
+
     def backward(self):
         self.grad = 1.0
         nodes = top_sort(self)
