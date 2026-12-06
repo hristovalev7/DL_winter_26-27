@@ -44,7 +44,7 @@ def draw_dot(root: Value):
     return dot
 
 
-def top_sort(root: Value):
+def top_sort(root: Value) -> list[Value]:
     visited = set()
     stack = []
     _dfs_top_sort(root, visited, stack)
