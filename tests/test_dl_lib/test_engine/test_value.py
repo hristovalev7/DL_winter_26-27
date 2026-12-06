@@ -253,19 +253,19 @@ class TestBackward(unittest.TestCase):
         self.assertEqual(a.grad, expected_a_grad)
         self.assertEqual(b.grad, expected_b_grad)
 
-    # def test_when_called_on_tanh_then_operand_gets_the_local_tanh_derivative(
-    #         self):
-    #     # Arrange
-    #     a = Value(0.0)
-    #     t = a.tanh()
-    #     expected = 1.0
-    #
-    #     # Act
-    #     t.backward()
-    #
-    #     # Assert
-    #     self.assertAlmostEqual(a.grad, expected)
-    #
+    def test_when_called_on_tanh_then_operand_gets_the_local_tanh_derivative(
+            self):
+        # Arrange
+        a = Value(0.0)
+        t = a.tanh()
+        expected = 1.0
+
+        # Act
+        t.backward()
+
+        # Assert
+        self.assertAlmostEqual(a.grad, expected)
+
     # def test_when_value_is_reused_then_its_gradient_accumulates_across_every_use(
     #         self):
     #     # Arrange
