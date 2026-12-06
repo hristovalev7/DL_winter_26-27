@@ -36,8 +36,8 @@ class Value:
         result._op = "*"
 
         def backward_mul():
-            self.grad = other.data * result.grad
-            other.grad = self.data * result.grad
+            self.grad = self.grad + other.data * result.grad
+            other.grad = other.grad + self.data * result.grad
 
         result._backward = backward_mul
         return result
