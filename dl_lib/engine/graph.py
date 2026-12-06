@@ -42,3 +42,19 @@ def draw_dot(root: Value):
         dot.edge(child_name, op_node_name)
 
     return dot
+
+
+def top_sort(root: Value):
+    visited = set()
+    stack = []
+    _dfs_top_sort(root, visited, stack)
+    return stack
+
+
+def _dfs_top_sort(root: Value, visited: set[Value], stack: list[Value]):
+    if root in visited:
+        return
+    visited.add(root)
+    for child in root._prev:
+        _dfs_top_sort(child, visited, stack)
+    stack.append(root)
