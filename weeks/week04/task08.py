@@ -21,6 +21,7 @@ def main():
     logit.label = "logit"
 
     o = logit.tanh()
+    o.label = "o"
     print(f"o = {o}")
     dot = draw_dot(o)
     dot.render("w04_t08_graph", format="svg", view=True, cleanup=True)
