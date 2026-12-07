@@ -1,0 +1,26 @@
+import random
+
+import numpy as np
+
+import weeks
+from dl_lib.engine.value import Value
+
+
+class Neuron:
+    def __init__(self, n_inputs, rng=None):
+        if rng is None:
+            rng = random.Random(42)
+        self.w = [Value(rng.uniform(-1, 1)) for _ in range(n_inputs)]
+        self.b = Value(rng.uniform(-1, 1))
+
+    def __call__(self, inputs: list[Value]) -> Value:
+        wighted_sum = 0
+        for (x_i, w_i) in zip(inputs, self.w):
+            wighted_sum = wighted_sum + x_i * w_i
+        wighted_sum = wighted_sum + self.b
+        return wighted_sum.tanh()
+
+    def parameters(self) -> list[Value]:
+        result = self.w
+        result.append(self.b)
+        return result
