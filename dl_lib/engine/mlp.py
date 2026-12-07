@@ -62,3 +62,9 @@ class MLP:
         if len(result) == 1:
             return result[0]
         return result
+
+    def parameters(self) -> list[Value]:
+        result = []
+        for layer in self.layers:
+            result = result + layer.parameters()
+        return result
