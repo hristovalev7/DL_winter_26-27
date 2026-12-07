@@ -102,7 +102,7 @@ class TestLayerInit(unittest.TestCase):
         self.assertEqual(actual, expected)
 
     def test_when_constructed_with_shared_rng_then_neurons_consume_sequential_draws(
-            self,
+        self,
     ):
         # Arrange
         rng = random.Random(42)
@@ -172,6 +172,7 @@ class TestLayerParameters(unittest.TestCase):
 
         # Assert
         self.assertEqual(actual, expected)
+
 
 # class TestMLPInit(unittest.TestCase):
 #
