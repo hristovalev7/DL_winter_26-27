@@ -1,8 +1,5 @@
 import random
 
-import numpy as np
-
-import weeks
 from dl_lib.engine.value import Value
 
 
@@ -15,7 +12,7 @@ class Neuron:
 
     def __call__(self, inputs: list[Value]) -> Value:
         wighted_sum = 0
-        for (x_i, w_i) in zip(inputs, self.w):
+        for x_i, w_i in zip(inputs, self.w):
             wighted_sum = wighted_sum + x_i * w_i
         wighted_sum = wighted_sum + self.b
         return wighted_sum.tanh()

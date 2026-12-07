@@ -6,7 +6,6 @@ from dl_lib.engine.value import Value
 
 
 class TestNeuronInit(unittest.TestCase):
-
     def test_when_constructed_then_has_one_weight_per_input(self):
         # Arrange
         expected = 3
@@ -17,8 +16,7 @@ class TestNeuronInit(unittest.TestCase):
         # Assert
         self.assertEqual(actual, expected)
 
-    def test_when_constructed_with_seeded_rng_then_weights_match_uniform_draws(
-            self):
+    def test_when_constructed_with_seeded_rng_then_weights_match_uniform_draws(self):
         # Arrange
         rng = random.Random(42)
         expected = [rng.uniform(-1, 1), rng.uniform(-1, 1)]
@@ -29,8 +27,7 @@ class TestNeuronInit(unittest.TestCase):
         # Assert
         self.assertEqual(actual, expected)
 
-    def test_when_constructed_with_seeded_rng_then_bias_matches_next_uniform_draw(
-            self):
+    def test_when_constructed_with_seeded_rng_then_bias_matches_next_uniform_draw(self):
         # Arrange
         rng = random.Random(42)
         rng.uniform(-1, 1)
@@ -45,7 +42,6 @@ class TestNeuronInit(unittest.TestCase):
 
 
 class TestNeuronCall(unittest.TestCase):
-
     def test_when_called_then_output_matches_hand_calculation(self):
         # Arrange
         neuron = Neuron(2, rng=random.Random(42))
@@ -71,7 +67,6 @@ class TestNeuronCall(unittest.TestCase):
 
 
 class TestNeuronParameters(unittest.TestCase):
-
     def test_when_parameters_called_then_returns_weights_then_bias(self):
         # Arrange
         neuron = Neuron(2)
