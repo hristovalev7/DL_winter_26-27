@@ -1,7 +1,7 @@
 import random
 import unittest
 
-from dl_lib.engine.mlp import Layer, Neuron, MLP
+from dl_lib.engine.mlp import MLP, Layer, Neuron
 from dl_lib.engine.value import Value
 
 
@@ -175,7 +175,6 @@ class TestLayerParameters(unittest.TestCase):
 
 
 class TestMLPInit(unittest.TestCase):
-
     def test_when_constructed_then_has_one_layer_per_output_size(self):
         # Arrange
         expected = 2
@@ -186,8 +185,7 @@ class TestMLPInit(unittest.TestCase):
         # Assert
         self.assertEqual(actual, expected)
 
-    def test_when_constructed_then_each_layers_input_size_matches_previous_output(
-            self):
+    def test_when_constructed_then_each_layers_input_size_matches_previous_output(self):
         # Arrange
         mlp = MLP(3, [4, 2, 1])
         expected = [3, 4, 2]
@@ -200,9 +198,7 @@ class TestMLPInit(unittest.TestCase):
 
 
 class TestMLPCall(unittest.TestCase):
-
-    def test_when_called_with_multi_neuron_output_layer_then_returns_a_list(
-            self):
+    def test_when_called_with_multi_neuron_output_layer_then_returns_a_list(self):
         # Arrange
         mlp = MLP(3, [4, 2])
         x = [Value(1.0), Value(2.0), Value(3.0)]
@@ -216,7 +212,8 @@ class TestMLPCall(unittest.TestCase):
         self.assertEqual(len(actual), expected)
 
     def test_when_called_with_single_neuron_output_layer_then_returns_a_bare_value(
-            self):
+        self,
+    ):
         # Arrange
         mlp = MLP(3, [4, 1])
         x = [Value(1.0), Value(2.0), Value(3.0)]
