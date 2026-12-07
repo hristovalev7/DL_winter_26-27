@@ -1,7 +1,7 @@
 import random
 import unittest
 
-from dl_lib.engine.mlp import Neuron, Layer
+from dl_lib.engine.mlp import Layer, Neuron
 from dl_lib.engine.value import Value
 
 
@@ -91,7 +91,6 @@ class TestNeuronParameters(unittest.TestCase):
 
 
 class TestLayerInit(unittest.TestCase):
-
     def test_when_constructed_then_has_one_neuron_per_output(self):
         # Arrange
         expected = 4
@@ -103,7 +102,8 @@ class TestLayerInit(unittest.TestCase):
         self.assertEqual(actual, expected)
 
     def test_when_constructed_with_shared_rng_then_neurons_consume_sequential_draws(
-            self):
+        self,
+    ):
         # Arrange
         rng = random.Random(42)
         expected = []
@@ -123,7 +123,6 @@ class TestLayerInit(unittest.TestCase):
 
 
 class TestLayerCall(unittest.TestCase):
-
     def test_when_called_then_returns_one_output_per_neuron(self):
         # Arrange
         layer = Layer(3, 4)
@@ -136,8 +135,7 @@ class TestLayerCall(unittest.TestCase):
         # Assert
         self.assertEqual(actual, expected)
 
-    def test_when_called_on_single_neuron_layer_then_still_returns_a_list(
-            self):
+    def test_when_called_on_single_neuron_layer_then_still_returns_a_list(self):
         # Arrange
         layer = Layer(3, 1)
         x = [Value(1.0), Value(2.0), Value(3.0)]
@@ -151,14 +149,10 @@ class TestLayerCall(unittest.TestCase):
 
 
 class TestLayerParameters(unittest.TestCase):
-
-    def test_when_parameters_called_then_returns_parameters_from_every_neuron(
-            self):
+    def test_when_parameters_called_then_returns_parameters_from_every_neuron(self):
         # Arrange
         layer = Layer(3, 2)
-        expected = [
-            *layer.neurons[0].parameters(), *layer.neurons[1].parameters()
-        ]
+        expected = [*layer.neurons[0].parameters(), *layer.neurons[1].parameters()]
 
         # Act
         actual = layer.parameters()
@@ -166,8 +160,7 @@ class TestLayerParameters(unittest.TestCase):
         # Assert
         self.assertEqual(actual, expected)
 
-    def test_when_parameters_called_then_count_matches_neurons_times_their_size(
-            self):
+    def test_when_parameters_called_then_count_matches_neurons_times_their_size(self):
         # Arrange
         layer = Layer(3, 4)
         expected = 4 * (3 + 1)
