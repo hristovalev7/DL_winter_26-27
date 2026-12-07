@@ -18,9 +18,7 @@ class Neuron:
         return wighted_sum.tanh()
 
     def parameters(self) -> list[Value]:
-        result = self.w
-        result.append(self.b)
-        return result
+        return self.w + [self.b]
 
 
 class Layer:
