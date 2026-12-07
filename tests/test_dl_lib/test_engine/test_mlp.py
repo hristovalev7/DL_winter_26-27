@@ -102,18 +102,20 @@ class TestLayerInit(unittest.TestCase):
         self.assertEqual(actual, expected)
 
     def test_when_constructed_with_shared_rng_then_neurons_consume_sequential_draws(
-        self,
+            self,
     ):
         # Arrange
         rng = random.Random(42)
-        expected = []
+        # Pyrefly complains without this type hint
+        expected: list[list[float] | float] = []
         for _ in range(2):
             expected.append([rng.uniform(-1, 1) for _ in range(3)])
             expected.append(rng.uniform(-1, 1))
 
         # Act
         layer = Layer(3, 2, rng=random.Random(42))
-        actual = []
+        # Pyrefly complains without this type hint
+        actual: list[list[float] | float] = []
         for neuron in layer.neurons:
             actual.append([v.data for v in neuron.w])
             actual.append(neuron.b.data)
@@ -170,7 +172,6 @@ class TestLayerParameters(unittest.TestCase):
 
         # Assert
         self.assertEqual(actual, expected)
-
 
 # class TestMLPInit(unittest.TestCase):
 #
