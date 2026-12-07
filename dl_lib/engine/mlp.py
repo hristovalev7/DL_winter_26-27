@@ -42,3 +42,15 @@ class Layer:
         for neuron in self.neurons:
             result = result + neuron.parameters()
         return result
+
+
+class MLP:
+    def __init__(self, n_inputs: int, n_outputs: list[int], rng=None):
+        if rng is None:
+            rng = random.Random(42)
+
+        layers = [Layer(n_inputs, n_outputs[0], rng)]
+        for i in range(1, len(n_outputs)):
+            layers.append(Layer(n_outputs[i - 1], n_outputs[i], rng))
+
+        self.layers = layers
