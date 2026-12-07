@@ -54,3 +54,11 @@ class MLP:
             layers.append(Layer(n_outputs[i - 1], n_outputs[i], rng))
 
         self.layers = layers
+
+    def __call__(self, inputs: list[Value]) -> list[Value] | Value:
+        result = inputs
+        for layer in self.layers:
+            result = layer(result)
+        if len(result) == 1:
+            return result[0]
+        return result
