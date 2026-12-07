@@ -31,13 +31,13 @@ class Layer:
             neurons.append(Neuron(n_inputs, rng))
         self.neurons = neurons
 
-    def __call__(self, inputs):
+    def __call__(self, inputs: list[Value]) -> list[Value]:
         outputs = []
         for neuron in self.neurons:
             outputs.append(neuron(inputs))
         return outputs
 
-    def parameters(self):
+    def parameters(self) -> list[Value]:
         result = []
         for neuron in self.neurons:
             result = result + neuron.parameters()
