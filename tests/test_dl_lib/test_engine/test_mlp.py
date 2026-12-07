@@ -122,34 +122,34 @@ class TestLayerInit(unittest.TestCase):
         self.assertEqual(actual, expected)
 
 
-# class TestLayerCall(unittest.TestCase):
-#
-#     def test_when_called_then_returns_one_output_per_neuron(self):
-#         # Arrange
-#         layer = Layer(3, 4)
-#         x = [Value(1.0), Value(2.0), Value(3.0)]
-#         expected = 4
-#
-#         # Act
-#         actual = len(layer(x))
-#
-#         # Assert
-#         self.assertEqual(actual, expected)
-#
-#     def test_when_called_on_single_neuron_layer_then_still_returns_a_list(
-#             self):
-#         # Arrange
-#         layer = Layer(3, 1)
-#         x = [Value(1.0), Value(2.0), Value(3.0)]
-#
-#         # Act
-#         actual = layer(x)
-#
-#         # Assert
-#         self.assertIsInstance(actual, list)
-#         self.assertEqual(len(actual), 1)
-#
-#
+class TestLayerCall(unittest.TestCase):
+
+    def test_when_called_then_returns_one_output_per_neuron(self):
+        # Arrange
+        layer = Layer(3, 4)
+        x = [Value(1.0), Value(2.0), Value(3.0)]
+        expected = 4
+
+        # Act
+        actual = len(layer(x))
+
+        # Assert
+        self.assertEqual(actual, expected)
+
+    def test_when_called_on_single_neuron_layer_then_still_returns_a_list(
+            self):
+        # Arrange
+        layer = Layer(3, 1)
+        x = [Value(1.0), Value(2.0), Value(3.0)]
+
+        # Act
+        actual = layer(x)
+
+        # Assert
+        self.assertIsInstance(actual, list)
+        self.assertEqual(len(actual), 1)
+
+
 # class TestLayerParameters(unittest.TestCase):
 #
 #     def test_when_parameters_called_then_returns_parameters_from_every_neuron(
