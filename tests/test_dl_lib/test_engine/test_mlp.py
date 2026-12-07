@@ -1,7 +1,7 @@
 import random
 import unittest
 
-from dl_lib.engine.mlp import Neuron
+from dl_lib.engine.mlp import Neuron, Layer
 from dl_lib.engine.value import Value
 
 
@@ -90,38 +90,38 @@ class TestNeuronParameters(unittest.TestCase):
         self.assertEqual(actual, expected)
 
 
-# class TestLayerInit(unittest.TestCase):
-#
-#     def test_when_constructed_then_has_one_neuron_per_output(self):
-#         # Arrange
-#         expected = 4
-#
-#         # Act
-#         actual = len(Layer(3, 4).neurons)
-#
-#         # Assert
-#         self.assertEqual(actual, expected)
-#
-#     def test_when_constructed_with_shared_rng_then_neurons_consume_sequential_draws(
-#             self):
-#         # Arrange
-#         rng = random.Random(42)
-#         expected = []
-#         for _ in range(2):
-#             expected.append([rng.uniform(-1, 1) for _ in range(3)])
-#             expected.append(rng.uniform(-1, 1))
-#
-#         # Act
-#         layer = Layer(3, 2, rng=random.Random(42))
-#         actual = []
-#         for neuron in layer.neurons:
-#             actual.append([v.data for v in neuron.w])
-#             actual.append(neuron.b.data)
-#
-#         # Assert
-#         self.assertEqual(actual, expected)
-#
-#
+class TestLayerInit(unittest.TestCase):
+
+    def test_when_constructed_then_has_one_neuron_per_output(self):
+        # Arrange
+        expected = 4
+
+        # Act
+        actual = len(Layer(3, 4).neurons)
+
+        # Assert
+        self.assertEqual(actual, expected)
+
+    def test_when_constructed_with_shared_rng_then_neurons_consume_sequential_draws(
+            self):
+        # Arrange
+        rng = random.Random(42)
+        expected = []
+        for _ in range(2):
+            expected.append([rng.uniform(-1, 1) for _ in range(3)])
+            expected.append(rng.uniform(-1, 1))
+
+        # Act
+        layer = Layer(3, 2, rng=random.Random(42))
+        actual = []
+        for neuron in layer.neurons:
+            actual.append([v.data for v in neuron.w])
+            actual.append(neuron.b.data)
+
+        # Assert
+        self.assertEqual(actual, expected)
+
+
 # class TestLayerCall(unittest.TestCase):
 #
 #     def test_when_called_then_returns_one_output_per_neuron(self):

@@ -21,3 +21,14 @@ class Neuron:
         result = self.w
         result.append(self.b)
         return result
+
+
+class Layer:
+    def __init__(self, n_inputs, n_outputs, rng=None):
+        if rng is None:
+            rng = random.Random(42)
+
+        neurons = []
+        for i in range(n_outputs):
+            neurons.append(Neuron(n_inputs, rng))
+        self.neurons = neurons
