@@ -36,3 +36,9 @@ class Layer:
         for neuron in self.neurons:
             outputs.append(neuron(inputs))
         return outputs
+
+    def parameters(self):
+        result = []
+        for neuron in self.neurons:
+            result = result + neuron.parameters()
+        return result
