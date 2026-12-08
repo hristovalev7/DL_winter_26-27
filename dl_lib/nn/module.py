@@ -20,3 +20,6 @@ class Module(ABC):
     def eval(self):
         self.training = False
         return self
+
+    def parameters(self):
+        return []

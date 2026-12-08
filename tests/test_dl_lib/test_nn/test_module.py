@@ -43,29 +43,29 @@ class TestCall(unittest.TestCase):
         self.assertTrue(torch.equal(actual, expected))
 
 
-# class TestParameters(unittest.TestCase):
-#     def test_when_called_then_returns_empty_list_by_default(self):
-#         # Arrange
-#         module = _DoubleModule()
-#         expected = []
+class TestParameters(unittest.TestCase):
+    def test_when_called_then_returns_empty_list_by_default(self):
+        # Arrange
+        module = _DoubleModule()
+        expected = []
 
-#         # Act
-#         actual = module.parameters()
+        # Act
+        actual = module.parameters()
 
-#         # Assert
-#         self.assertEqual(actual, expected)
+        # Assert
+        self.assertEqual(actual, expected)
 
-#     def test_when_called_on_a_different_subclass_then_still_returns_empty_list(
-#             self):
-#         # Arrange
-#         module = _NegateModule()
-#         expected = []
+    def test_when_called_on_a_different_subclass_then_still_returns_empty_list(
+            self):
+        # Arrange
+        module = _NegateModule()
+        expected = []
 
-#         # Act
-#         actual = module.parameters()
+        # Act
+        actual = module.parameters()
 
-#         # Assert
-#         self.assertEqual(actual, expected)
+        # Assert
+        self.assertEqual(actual, expected)
 
 
 class TestTrain(unittest.TestCase):
@@ -125,26 +125,26 @@ class TestEval(unittest.TestCase):
 #         self.assertIs(actual, module)
 
 
-# class TestTraining(unittest.TestCase):
-#     def test_when_constructed_then_defaults_to_true(self):
-#         # Arrange
-#         module = _DoubleModule()
+class TestTraining(unittest.TestCase):
+    def test_when_constructed_then_defaults_to_true(self):
+        # Arrange
+        module = _DoubleModule()
 
-#         # Act
-#         actual = module.training
+        # Act
+        actual = module.training
 
-#         # Assert
-#         self.assertTrue(actual)
+        # Assert
+        self.assertTrue(actual)
 
-#     def test_when_one_module_is_set_to_eval_then_another_instance_still_defaults_to_true(
-#             self):
-#         # Arrange
-#         first = _DoubleModule()
-#         second = _DoubleModule()
-#         first.eval()
+    def test_when_one_module_is_set_to_eval_then_another_instance_still_defaults_to_true(
+            self):
+        # Arrange
+        first = _DoubleModule()
+        second = _DoubleModule()
+        first.eval()
 
-#         # Act
-#         actual = second.training
+        # Act
+        actual = second.training
 
-#         # Assert
-#         self.assertTrue(actual)
+        # Assert
+        self.assertTrue(actual)
