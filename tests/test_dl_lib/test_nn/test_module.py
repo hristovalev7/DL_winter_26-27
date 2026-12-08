@@ -1,45 +1,45 @@
-# import unittest
+import unittest
 
-# import torch
+import torch
 
-# from dl_lib.nn.module import Module
-
-
-# class _DoubleModule(Module):
-#     def forward(self, x: torch.Tensor) -> torch.Tensor:
-#         return x * 2.0
+from dl_lib.nn.module import Module
 
 
-# class _NegateModule(Module):
-#     def forward(self, x: torch.Tensor) -> torch.Tensor:
-#         return -x
+class _DoubleModule(Module):
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return x * 2.0
 
 
-# class TestCall(unittest.TestCase):
-#     def test_when_called_then_delegates_to_forward(self):
-#         # Arrange
-#         module = _DoubleModule()
-#         x = torch.tensor([1.0, 2.0, 3.0])
-#         expected = torch.tensor([2.0, 4.0, 6.0])
+class _NegateModule(Module):
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return -x
 
-#         # Act
-#         actual = module(x)
 
-#         # Assert
-#         self.assertTrue(torch.equal(actual, expected))
+class TestCall(unittest.TestCase):
+    def test_when_called_then_delegates_to_forward(self):
+        # Arrange
+        module = _DoubleModule()
+        x = torch.tensor([1.0, 2.0, 3.0])
+        expected = torch.tensor([2.0, 4.0, 6.0])
 
-#     def test_when_subclass_overrides_forward_differently_then_call_uses_that_implementation(
-#             self):
-#         # Arrange
-#         module = _NegateModule()
-#         x = torch.tensor([1.0, -2.0, 3.0])
-#         expected = torch.tensor([-1.0, 2.0, -3.0])
+        # Act
+        actual = module(x)
 
-#         # Act
-#         actual = module(x)
+        # Assert
+        self.assertTrue(torch.equal(actual, expected))
 
-#         # Assert
-#         self.assertTrue(torch.equal(actual, expected))
+    def test_when_subclass_overrides_forward_differently_then_call_uses_that_implementation(
+            self):
+        # Arrange
+        module = _NegateModule()
+        x = torch.tensor([1.0, -2.0, 3.0])
+        expected = torch.tensor([-1.0, 2.0, -3.0])
+
+        # Act
+        actual = module(x)
+
+        # Assert
+        self.assertTrue(torch.equal(actual, expected))
 
 
 # class TestParameters(unittest.TestCase):
