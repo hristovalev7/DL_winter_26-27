@@ -68,49 +68,49 @@ class TestCall(unittest.TestCase):
 #         self.assertEqual(actual, expected)
 
 
-# class TestTrain(unittest.TestCase):
-#     def test_when_called_then_sets_training_to_true(self):
-#         # Arrange
-#         module = _DoubleModule()
-#         module.training = False
+class TestTrain(unittest.TestCase):
+    def test_when_called_then_sets_training_to_true(self):
+        # Arrange
+        module = _DoubleModule()
+        module.training = False
 
-#         # Act
-#         module.train()
+        # Act
+        module.train()
 
-#         # Assert
-#         self.assertTrue(module.training)
+        # Assert
+        self.assertTrue(module.training)
 
-#     def test_when_called_then_returns_self(self):
-#         # Arrange
-#         module = _DoubleModule()
+    def test_when_called_then_returns_self(self):
+        # Arrange
+        module = _DoubleModule()
 
-#         # Act
-#         actual = module.train()
+        # Act
+        actual = module.train()
 
-#         # Assert
-#         self.assertIs(actual, module)
+        # Assert
+        self.assertIs(actual, module)
 
 
-# class TestEval(unittest.TestCase):
-#     def test_when_called_then_sets_training_to_false(self):
-#         # Arrange
-#         module = _DoubleModule()
+class TestEval(unittest.TestCase):
+    def test_when_called_then_sets_training_to_false(self):
+        # Arrange
+        module = _DoubleModule()
 
-#         # Act
-#         module.eval()
+        # Act
+        module.eval()
 
-#         # Assert
-#         self.assertFalse(module.training)
+        # Assert
+        self.assertFalse(module.training)
 
-#     def test_when_called_then_returns_self(self):
-#         # Arrange
-#         module = _DoubleModule()
+    def test_when_called_then_returns_self(self):
+        # Arrange
+        module = _DoubleModule()
 
-#         # Act
-#         actual = module.eval()
+        # Act
+        actual = module.eval()
 
-#         # Assert
-#         self.assertIs(actual, module)
+        # Assert
+        self.assertIs(actual, module)
 
 
 # class TestTo(unittest.TestCase):
