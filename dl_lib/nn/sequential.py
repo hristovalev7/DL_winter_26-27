@@ -21,3 +21,10 @@ class Sequential(Module):
 
     def insert(self, i: int, m: Module) -> None:
         self.modules.insert(i, m)
+
+    def train(self):
+        self.training = True
+        for m in self.modules:
+            m.train()
+        return self
+
