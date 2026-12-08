@@ -7,7 +7,7 @@ class Module(ABC):
     training = True
 
     @abstractmethod
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
+    def forward(self, x: torch.Tensor) -> torch.Tensor: # pragma no cover
         pass
 
     def __call__(self, x: torch.Tensor) -> torch.Tensor:
