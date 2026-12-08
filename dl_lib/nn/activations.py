@@ -12,3 +12,9 @@ class Sigmoid(Module):
 class Tanh(Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return (torch.exp(2 * x) - 1) / (torch.exp(2 * x) + 1)
+
+
+class ReLU(Module):
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        zero = torch.zeros_like(x)
+        return torch.max(zero, x)
