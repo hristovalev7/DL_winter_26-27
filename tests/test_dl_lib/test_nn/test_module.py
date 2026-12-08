@@ -55,8 +55,7 @@ class TestParameters(unittest.TestCase):
         # Assert
         self.assertEqual(actual, expected)
 
-    def test_when_called_on_a_different_subclass_then_still_returns_empty_list(
-            self):
+    def test_when_called_on_a_different_subclass_then_still_returns_empty_list(self):
         # Arrange
         module = _NegateModule()
         expected = []
@@ -137,7 +136,8 @@ class TestTraining(unittest.TestCase):
         self.assertTrue(actual)
 
     def test_when_one_module_is_set_to_eval_then_another_instance_still_defaults_to_true(
-            self):
+        self,
+    ):
         # Arrange
         first = _DoubleModule()
         second = _DoubleModule()
