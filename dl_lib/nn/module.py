@@ -1,4 +1,4 @@
-from abc import ABC, abstractclassmethod
+from abc import ABC, abstractmethod
 
 import torch
 
@@ -6,7 +6,7 @@ import torch
 class Module(ABC):
     training = True
 
-    @abstractclassmethod
+    @abstractmethod
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         pass
 
