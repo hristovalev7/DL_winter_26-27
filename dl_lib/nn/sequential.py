@@ -33,3 +33,9 @@ class Sequential(Module):
         for m in self.modules:
             m.eval()
         return self
+
+    def parameters(self):
+        result = []
+        for m in self.modules:
+            result.extend(m.parameters())
+        return result
