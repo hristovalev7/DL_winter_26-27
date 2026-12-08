@@ -28,3 +28,8 @@ class Sequential(Module):
             m.train()
         return self
 
+    def eval(self):
+        self.training = False
+        for m in self.modules:
+            m.eval()
+        return self

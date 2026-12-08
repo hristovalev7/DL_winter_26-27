@@ -197,28 +197,28 @@ class TestTrain(unittest.TestCase):
         self.assertTrue(inner.modules[0].training)
 
 
-# class TestEval(unittest.TestCase):
-#     def test_when_called_then_sets_every_module_to_evaluation_mode(self):
-#         # Arrange
-#         relu, tanh = ReLU(), Tanh()
-#         sequential = Sequential(relu, tanh)
+class TestEval(unittest.TestCase):
+    def test_when_called_then_sets_every_module_to_evaluation_mode(self):
+        # Arrange
+        relu, tanh = ReLU(), Tanh()
+        sequential = Sequential(relu, tanh)
 
-#         # Act
-#         sequential.eval()
+        # Act
+        sequential.eval()
 
-#         # Assert
-#         self.assertFalse(sequential.training)
-#         self.assertFalse(relu.training)
-#         self.assertFalse(tanh.training)
+        # Assert
+        self.assertFalse(sequential.training)
+        self.assertFalse(relu.training)
+        self.assertFalse(tanh.training)
 
-#     def test_when_nested_then_propagates_into_the_inner_sequential(self):
-#         # Arrange
-#         inner = Sequential(ReLU())
-#         outer = Sequential(inner, Tanh())
+    def test_when_nested_then_propagates_into_the_inner_sequential(self):
+        # Arrange
+        inner = Sequential(ReLU())
+        outer = Sequential(inner, Tanh())
 
-#         # Act
-#         outer.eval()
+        # Act
+        outer.eval()
 
-#         # Assert
-#         self.assertFalse(inner.training)
-#         self.assertFalse(inner.modules[0].training)
+        # Assert
+        self.assertFalse(inner.training)
+        self.assertFalse(inner.modules[0].training)
