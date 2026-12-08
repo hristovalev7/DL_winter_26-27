@@ -28,4 +28,4 @@ def main():
         for parameter in network_parameters:
             parameter.data = parameter.data - learning_rate * parameter.grad
             grad_sum = grad_sum + abs(parameter.grad)
-        print(f"epoch {epoch}: loss={mse_loss}, sum|grad| == {grad_sum}")
+        print(f"epoch {epoch}: loss={mse_loss}, sum|grad| = {grad_sum}")
