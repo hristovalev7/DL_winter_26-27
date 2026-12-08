@@ -14,9 +14,9 @@ class Module(ABC):
         return self.forward(x)
 
     def train(self):
-        Module.training = True
+        self.training = True
         return self
 
     def eval(self):
-        Module.training = False
+        self.training = False
         return self
