@@ -2,7 +2,7 @@ import unittest
 
 import torch
 
-from dl_lib.nn.activations import Sigmoid, Tanh, ReLU, LeakyReLU
+from dl_lib.nn.activations import LeakyReLU, ReLU, Sigmoid, Tanh
 
 
 class TestSigmoidCall(unittest.TestCase):
