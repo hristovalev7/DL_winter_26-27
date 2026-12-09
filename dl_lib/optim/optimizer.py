@@ -4,7 +4,7 @@ import torch
 
 
 class Optimizer(ABC):
-    def __init__(self, params: torch.Tensor, lr: float):
+    def __init__(self, params: list[torch.Tensor], lr: float):
         self.params = params
         self.lr = lr
 
