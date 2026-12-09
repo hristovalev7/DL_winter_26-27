@@ -1,8 +1,8 @@
-# import unittest
+import unittest
 
-# import torch
+import torch
 
-# from dl_lib.optim.optimizers import SGD, AdaGrad, Adam, AdamW, RMSprop
+from dl_lib.optim.optimizers import SGD  # , AdaGrad, Adam, AdamW, RMSprop
 
 
 # class TestSGDInit(unittest.TestCase):
@@ -32,36 +32,36 @@
 #             self.assertTrue(torch.equal(actual_velocity, expected_velocity))
 
 
-# class TestSGDStep(unittest.TestCase):
-#     def test_when_called_then_updates_parameter_by_minus_lr_times_grad(self):
-#         # Arrange
-#         p = torch.tensor([1.0, 2.0], requires_grad=True)
-#         p.grad = torch.tensor([0.1, 0.2])
-#         lr = 0.1
-#         sgd = SGD([p], lr=lr)
-#         expected = torch.tensor([0.99, 1.98])
+class TestSGDStep(unittest.TestCase):
+    def test_when_called_then_updates_parameter_by_minus_lr_times_grad(self):
+        # Arrange
+        p = torch.tensor([1.0, 2.0], requires_grad=True)
+        p.grad = torch.tensor([0.1, 0.2])
+        lr = 0.1
+        sgd = SGD([p], lr=lr)
+        expected = torch.tensor([0.99, 1.98])
 
-#         # Act
-#         sgd.step()
+        # Act
+        sgd.step()
 
-#         # Assert
-#         self.assertTrue(torch.allclose(p, expected))
+        # Assert
+        self.assertTrue(torch.allclose(p, expected))
 
-#     def test_when_called_with_a_different_learning_rate_then_scales_the_update_accordingly(
-#         self,
-#     ):
-#         # Arrange
-#         p = torch.tensor([1.0, 2.0], requires_grad=True)
-#         p.grad = torch.tensor([0.1, 0.2])
-#         lr = 0.5
-#         sgd = SGD([p], lr=lr)
-#         expected = torch.tensor([0.95, 1.9])
+    def test_when_called_with_a_different_learning_rate_then_scales_the_update_accordingly(
+        self,
+    ):
+        # Arrange
+        p = torch.tensor([1.0, 2.0], requires_grad=True)
+        p.grad = torch.tensor([0.1, 0.2])
+        lr = 0.5
+        sgd = SGD([p], lr=lr)
+        expected = torch.tensor([0.95, 1.9])
 
-#         # Act
-#         sgd.step()
+        # Act
+        sgd.step()
 
-#         # Assert
-#         self.assertTrue(torch.allclose(p, expected))
+        # Assert
+        self.assertTrue(torch.allclose(p, expected))
 
 
 # class TestSGDMomentumStep(unittest.TestCase):
