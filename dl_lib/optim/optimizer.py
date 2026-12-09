@@ -1,4 +1,4 @@
-from abc import ABC
+from abc import ABC, abstractmethod
 
 import torch
 
@@ -12,3 +12,7 @@ class Optimizer(ABC):
         for p in self.params:
             if p.grad is not None:
                 p.grad = torch.zeros_like(p)
+
+    @abstractmethod
+    def step(self):
+        pass
