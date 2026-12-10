@@ -22,7 +22,6 @@ class SGD(Optimizer):
             for i in range(len(self.params)):
                 if self.params[i].grad is None:
                     continue
-                self.velocities[i] = (
-                    self.momentum * self.velocities[i] + self.params[i].grad
-                )
+                self.velocities[i] *= self.momentum
+                self.velocities[i] += self.params[i].grad
                 self.params[i] -= self.lr * self.velocities[i]
