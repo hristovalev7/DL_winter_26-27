@@ -19,7 +19,10 @@ class SGD(Optimizer):
 
     def step(self) -> None:
         with torch.no_grad():
-            for p in self.params:
-                if p.grad is None:
+            for i in range(len(self.params)):
+                if self.params[i].grad is None:
                     continue
-                p -= self.lr * p.grad
+                self.velocities[i] = (
+                    self.momentum * self.velocities[i] + self.params[i].grad
+                )
+                self.params[i] -= self.lr * self.velocities[i]
