@@ -14,5 +14,5 @@ class Optimizer(ABC):
                 p.grad = torch.zeros_like(p)
 
     @abstractmethod
-    def step(self):
+    def step(self) -> None:
         pass
