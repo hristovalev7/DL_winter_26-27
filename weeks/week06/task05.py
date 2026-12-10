@@ -33,7 +33,7 @@ def main():
             f"{lm_pairs[i][0]:.4f}\t{lm_pairs[i][1]:.4f}\t{xy_pairs[i][0]:.4f}\t{xy_pairs[i][1]:.4f}"
         )
 
-    final_fs = [f(x) for (x, _) in xy_pairs]
+    final_fs = [y for (_, y) in xy_pairs]
     best_i = int(np.argmin(final_fs))
     print(
         f"Best config: lr={lm_pairs[best_i][0]:.4f}, momentum={lm_pairs[best_i][1]:.4f} -> x={xy_pairs[best_i][0]:.4f}, f(x)={xy_pairs[best_i][1]:.4f}"
