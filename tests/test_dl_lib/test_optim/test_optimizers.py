@@ -5,31 +5,31 @@ import torch
 from dl_lib.optim.optimizers import SGD  # , AdaGrad, Adam, AdamW, RMSprop
 
 
-# class TestSGDInit(unittest.TestCase):
-#     def test_when_momentum_not_given_then_defaults_to_zero(self):
-#         # Arrange
-#         p = torch.tensor([1.0])
-#         expected = 0.0
+class TestSGDInit(unittest.TestCase):
+    def test_when_momentum_not_given_then_defaults_to_zero(self):
+        # Arrange
+        p = torch.tensor([1.0])
+        expected = 0.0
 
-#         # Act
-#         actual = SGD([p], lr=0.1).momentum
+        # Act
+        actual = SGD([p], lr=0.1).momentum
 
-#         # Assert
-#         self.assertEqual(actual, expected)
+        # Assert
+        self.assertEqual(actual, expected)
 
-#     def test_when_constructed_then_velocities_are_zero_for_every_parameter(self):
-#         # Arrange
-#         p1 = torch.tensor([1.0, 2.0])
-#         p2 = torch.tensor([3.0])
-#         expected = [torch.zeros_like(p1), torch.zeros_like(p2)]
+    def test_when_constructed_then_velocities_are_zero_for_every_parameter(self):
+        # Arrange
+        p1 = torch.tensor([1.0, 2.0])
+        p2 = torch.tensor([3.0])
+        expected = [torch.zeros_like(p1), torch.zeros_like(p2)]
 
-#         # Act
-#         actual = SGD([p1, p2], lr=0.1).velocities
+        # Act
+        actual = SGD([p1, p2], lr=0.1).velocities
 
-#         # Assert
-#         self.assertEqual(len(actual), len(expected))
-#         for actual_velocity, expected_velocity in zip(actual, expected):
-#             self.assertTrue(torch.equal(actual_velocity, expected_velocity))
+        # Assert
+        self.assertEqual(len(actual), len(expected))
+        for actual_velocity, expected_velocity in zip(actual, expected):
+            self.assertTrue(torch.equal(actual_velocity, expected_velocity))
 
 
 class TestSGDStep(unittest.TestCase):
