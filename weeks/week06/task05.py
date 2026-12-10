@@ -27,7 +27,7 @@ def main():
         xy_pairs.append((x.item(), f(x).item()))
 
     # idk how to format this properly
-    print(f"lr\tm\tfin x\tf(x)")
+    print("lr\tm\tfin x\tf(x)")
     for i in range(sample_size):
         print(
             f"{lm_pairs[i][0]:.4f}\t{lm_pairs[i][1]:.4f}\t{xy_pairs[i][0]:.4f}\t{xy_pairs[i][1]:.4f}"
