@@ -25,6 +25,7 @@ def main():
         sgd.step()
         xs.append(x.item())
 
+    print(f"Plain SGD final x {xs[-1]}, f(x) = {f(tensor(xs[-1]))}")
     x_axis = np.linspace(-3.0, 3.0, 100)
     plt.plot(x_axis, f(tensor(x_axis)), label="f(x)=x^4 + x^3 -5x^2")
     plt.plot(xs, [f(tensor(v)) for v in xs], "o-", label="SGD (momentum=0.0)")
