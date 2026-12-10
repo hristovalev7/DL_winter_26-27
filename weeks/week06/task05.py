@@ -26,7 +26,7 @@ def main():
             sgd.step()
         xy_pairs.append((x.item(), f(x).item()))
 
-    # TODO idk how to format this properly
+    # idk how to format this properly
     print(f"lr\tm\tfin x\tf(x)")
     for i in range(sample_size):
         print(
