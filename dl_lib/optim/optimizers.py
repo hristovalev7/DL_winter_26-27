@@ -8,7 +8,7 @@ class SGD(Optimizer):
         self,
         params: list[torch.Tensor],
         lr: float,
-        momentum: torch.Tensor = torch.tensor(0.0),
+        momentum: float = 0.0,
     ):
         super().__init__(params, lr)
         self.momentum = momentum
