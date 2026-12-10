@@ -4,7 +4,12 @@ from dl_lib.optim.optimizer import Optimizer
 
 
 class SGD(Optimizer):
-    def __init__(self, params: list[torch.Tensor], lr: float, momentum=0.0):
+    def __init__(
+        self,
+        params: list[torch.Tensor],
+        lr: float,
+        momentum: torch.Tensor = torch.tensor(0.0),
+    ):
         super().__init__(params, lr)
         self.momentum = momentum
 
