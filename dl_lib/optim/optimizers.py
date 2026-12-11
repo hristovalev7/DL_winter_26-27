@@ -25,3 +25,14 @@ class SGD(Optimizer):
                 self.velocities[i] *= self.momentum
                 self.velocities[i] += self.params[i].grad
                 self.params[i] -= self.lr * self.velocities[i]
+
+
+class AdaGrad(Optimizer):
+    def __init__(self, params: list[torch.Tensor], lr: float, eps: float = 1e-10):
+        super().__init__(params, lr)
+        self.eps = eps
+
+        self.accumulators = []
+        for p in params:
+            self.accumulators.append(torch.zeros_like(p))
+
