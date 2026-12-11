@@ -9,8 +9,8 @@ def f_ravine(x: torch.Tensor, y: torch.Tensor):
 
 
 def main():
-    x_sgd = torch.tensor([-4.0, 4.0], requires_grad=True)
-    x_ada_grad = torch.tensor([-4.0, 4.0], requires_grad=True)
+    x_sgd = torch.tensor([4.0, 4.0], requires_grad=True)
+    x_ada_grad = torch.tensor([4.0, 4.0], requires_grad=True)
     sgd = SGD([x_sgd], 0.01, 0.95)
     ada_grad = AdaGrad([x_ada_grad], 1.0, 1e-7)
     sgd_points = [(x_sgd[0].item(), x_sgd[1].item())]
