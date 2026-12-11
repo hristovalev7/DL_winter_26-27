@@ -5,10 +5,10 @@ from dl_lib.optim.optimizer import Optimizer
 
 class SGD(Optimizer):
     def __init__(
-        self,
-        params: list[torch.Tensor],
-        lr: float,
-        momentum: float = 0.0,
+            self,
+            params: list[torch.Tensor],
+            lr: float,
+            momentum: float = 0.0,
     ):
         super().__init__(params, lr)
         self.momentum = momentum
@@ -42,5 +42,15 @@ class AdaGrad(Optimizer):
                 grad = parameter.grad
                 if grad is None:
                     continue
-                accumulator += grad**2
+                accumulator += grad ** 2
                 parameter -= self.lr * grad / (torch.sqrt(accumulator) + self.eps)
+
+
+class RMSprop(Optimizer):
+    def __init__(self, params: list[torch.Tensor], lr: float, alpha: float = 0.99, eps: float = 1e-8):
+        super().__init__(params, lr)
+        self.alpha = alpha
+        self.eps = eps
+        self.accumulators = []
+        for p in self.params:
+            self.accumulators.append(torch.zeros_like(p))
