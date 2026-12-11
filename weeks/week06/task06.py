@@ -5,11 +5,11 @@ from dl_lib.optim.optimizers import SGD, AdaGrad
 
 
 def f_ravine(x: torch.Tensor, y: torch.Tensor):
-    return 10 * x**2 + 0.1 * y**2
+    return 10 * x ** 2 + 0.1 * y ** 2
 
 
 def f(x: torch.Tensor):
-    return 0.5 * x**2
+    return 0.5 * x ** 2
 
 
 def first_part():
@@ -76,8 +76,10 @@ def second_part():
 
         f(x_spike).backward()
         if i == 0:
+            grad = x_spike.grad
+            assert grad is not None
             with torch.no_grad():
-                x_spike.grad *= 50
+                grad.mul_(50)
         ada_grad_spike.step()
 
         spike.append((x_spike[0].item(), i))
