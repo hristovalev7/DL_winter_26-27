@@ -97,4 +97,3 @@ def second_part():
 def main():
     first_part()
     second_part()
-    return
