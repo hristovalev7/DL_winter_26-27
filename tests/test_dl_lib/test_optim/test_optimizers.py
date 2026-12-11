@@ -225,32 +225,32 @@ class TestRMSpropInit(unittest.TestCase):
             self.assertTrue(torch.equal(actual_accumulator, expected_accumulator))
 
 
-# class TestRMSpropStep(unittest.TestCase):
-#     def test_when_called_then_accumulator_is_an_exponential_moving_average(self):
-#         # Arrange
-#         p = torch.tensor([1.0], requires_grad=True)
-#         p.grad = torch.tensor([0.1])
-#         rmsprop = RMSprop([p], lr=0.1)
-#         expected = torch.tensor([0.0001])
+class TestRMSpropStep(unittest.TestCase):
+    def test_when_called_then_accumulator_is_an_exponential_moving_average(self):
+        # Arrange
+        p = torch.tensor([1.0], requires_grad=True)
+        p.grad = torch.tensor([0.1])
+        rmsprop = RMSprop([p], lr=0.1)
+        expected = torch.tensor([0.0001])
 
-#         # Act
-#         rmsprop.step()
+        # Act
+        rmsprop.step()
 
-#         # Assert
-#         self.assertTrue(torch.allclose(rmsprop.accumulators[0], expected))
+        # Assert
+        self.assertTrue(torch.allclose(rmsprop.accumulators[0], expected))
 
-#     def test_when_called_then_updates_parameter_with_per_parameter_learning_rate(self):
-#         # Arrange
-#         p = torch.tensor([1.0], requires_grad=True)
-#         p.grad = torch.tensor([0.1])
-#         rmsprop = RMSprop([p], lr=0.1)
-#         expected = torch.tensor([0.0])
+    def test_when_called_then_updates_parameter_with_per_parameter_learning_rate(self):
+        # Arrange
+        p = torch.tensor([1.0], requires_grad=True)
+        p.grad = torch.tensor([0.1])
+        rmsprop = RMSprop([p], lr=0.1)
+        expected = torch.tensor([0.0])
 
-#         # Act
-#         rmsprop.step()
+        # Act
+        rmsprop.step()
 
-#         # Assert
-#         self.assertTrue(torch.allclose(p, expected, atol=1e-4))
+        # Assert
+        self.assertTrue(torch.allclose(p, expected, atol=1e-4))
 
 
 # class TestAdamInit(unittest.TestCase):

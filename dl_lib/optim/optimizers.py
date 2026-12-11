@@ -51,6 +51,15 @@ class RMSprop(Optimizer):
         super().__init__(params, lr)
         self.alpha = alpha
         self.eps = eps
-        self.accumulators = []
+        self.accumulators: list[torch.Tensor] = []
         for p in self.params:
             self.accumulators.append(torch.zeros_like(p))
+
+    def step(self) -> None:
+        with torch.no_grad():
+            for parameter, accumulator in zip(self.params, self.accumulators):
+                if parameter.grad is None:
+                    continue
+                accumulator *= self.alpha
+                accumulator += (1.0 - self.alpha) * (parameter.grad ** 2.0)
+                parameter -= self.lr * (parameter.grad / (torch.sqrt(accumulator) + self.eps))
