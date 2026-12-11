@@ -17,8 +17,10 @@ def run_spike(
         optimizer.zero_grad()
         f(x).backward()
         if i == 0:
+            grad = x.grad
+            assert grad is not None
             with torch.no_grad():
-                x.grad.mul_(50)
+                grad.mul_(50)
         optimizer.step()
         x_step_pairs.append((x[0].item(), i + 1))
     return x_step_pairs
@@ -32,8 +34,10 @@ def run(
         optimizer.zero_grad()
         f(x).backward()
         if noise:
+            grad = x.grad
+            assert grad is not None
             with torch.no_grad():
-                x.grad.add_(torch.randn_like(x.grad))
+                grad.add_(torch.randn_like(grad))
         optimizer.step()
         x_step_pairs.append((x[0].item(), i + 1))
     return x_step_pairs
