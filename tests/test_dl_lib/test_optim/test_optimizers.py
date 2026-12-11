@@ -126,6 +126,20 @@ class TestSGDMomentumStep(unittest.TestCase):
         # Assert
         self.assertTrue(torch.allclose(p, expected))
 
+    # My test
+    def test_when_grad_is_none_then_param_is_skipped(self):
+        # Arrange
+        p = torch.tensor([3.0, 4.0], requires_grad=True)
+        expected = torch.tensor([3.0, 4.0])
+        ada_grad = AdaGrad([p], 0.1)
+
+        # Act
+        ada_grad.step()
+
+        # Assert
+        self.assertTrue(torch.equal(p, expected))
+        self.assertIsNone(p.grad)
+
 
 class TestAdaGradInit(unittest.TestCase):
     def test_when_eps_not_given_then_defaults_to_1e_minus_10(self):
