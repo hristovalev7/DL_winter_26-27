@@ -37,10 +37,11 @@ class AdaGrad(Optimizer):
             self.accumulators.append(torch.zeros_like(p))
 
     def step(self) -> None:
-        for i in range(len(self.params)):
-            if self.params[i].grad is None:
-                continue
-            self.accumulators[i] += self.params[i].grad ** 2
-            self.params[i] -= self.lr * (
-                self.params[i].grad / (torch.sqrt(self.accumulators[i]) + self.eps)
-            )
+        with torch.no_grad():
+            for i in range(len(self.params)):
+                if self.params[i].grad is None:
+                    continue
+                self.accumulators[i] += self.params[i].grad ** 2
+                self.params[i] -= self.lr * (
+                    self.params[i].grad / (torch.sqrt(self.accumulators[i]) + self.eps)
+                )
