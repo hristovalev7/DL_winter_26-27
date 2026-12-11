@@ -5,10 +5,10 @@ from dl_lib.optim.optimizer import Optimizer
 
 class SGD(Optimizer):
     def __init__(
-        self,
-        params: list[torch.Tensor],
-        lr: float,
-        momentum: float = 0.0,
+            self,
+            params: list[torch.Tensor],
+            lr: float,
+            momentum: float = 0.0,
     ):
         super().__init__(params, lr)
         self.momentum = momentum
@@ -38,10 +38,9 @@ class AdaGrad(Optimizer):
 
     def step(self) -> None:
         with torch.no_grad():
-            for i in range(len(self.params)):
-                if self.params[i].grad is None:
+            for parameter, accumulator in zip(self.params, self.accumulators):
+                grad = parameter.grad
+                if grad is None:
                     continue
-                self.accumulators[i] += self.params[i].grad ** 2
-                self.params[i] -= self.lr * (
-                    self.params[i].grad / (torch.sqrt(self.accumulators[i]) + self.eps)
-                )
+                accumulator += grad ** 2
+                parameter -= self.lr * grad / (torch.sqrt(accumulator) + self.eps)
