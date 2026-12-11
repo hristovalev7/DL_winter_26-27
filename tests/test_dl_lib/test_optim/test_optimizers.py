@@ -6,6 +6,7 @@ from dl_lib.optim.optimizers import (  # , AdaGrad, Adam, AdamW, RMSprop
     SGD,
     AdaGrad,
     RMSprop,
+    Adam,
 )
 
 
@@ -271,37 +272,37 @@ class TestRMSpropStep(unittest.TestCase):
         self.assertTrue(torch.allclose(p, expected, atol=1e-4))
 
 
-# class TestAdamInit(unittest.TestCase):
-#     def test_when_optional_args_not_given_then_default_values_are_used(self):
-#         # Arrange
-#         p = torch.tensor([1.0])
-#         expected_beta1 = 0.9
-#         expected_beta2 = 0.999
-#         expected_eps = 1e-8
-#         expected_weight_decay = 0.0
+class TestAdamInit(unittest.TestCase):
+    def test_when_optional_args_not_given_then_default_values_are_used(self):
+        # Arrange
+        p = torch.tensor([1.0])
+        expected_beta1 = 0.9
+        expected_beta2 = 0.999
+        expected_eps = 1e-8
+        expected_weight_decay = 0.0
 
-#         # Act
-#         adam = Adam([p], lr=0.001)
+        # Act
+        adam = Adam([p], lr=0.001)
 
-#         # Assert
-#         self.assertEqual(adam.beta1, expected_beta1)
-#         self.assertEqual(adam.beta2, expected_beta2)
-#         self.assertEqual(adam.eps, expected_eps)
-#         self.assertEqual(adam.weight_decay, expected_weight_decay)
+        # Assert
+        self.assertEqual(adam.beta1, expected_beta1)
+        self.assertEqual(adam.beta2, expected_beta2)
+        self.assertEqual(adam.eps, expected_eps)
+        self.assertEqual(adam.weight_decay, expected_weight_decay)
 
-#     def test_when_constructed_then_moments_are_zero_and_step_count_is_zero(self):
-#         # Arrange
-#         p = torch.tensor([1.0, 2.0])
-#         expected_moment = torch.zeros_like(p)
-#         expected_t = 0
+    def test_when_constructed_then_moments_are_zero_and_step_count_is_zero(self):
+        # Arrange
+        p = torch.tensor([1.0, 2.0])
+        expected_moment = torch.zeros_like(p)
+        expected_t = 0
 
-#         # Act
-#         adam = Adam([p], lr=0.001)
+        # Act
+        adam = Adam([p], lr=0.001)
 
-#         # Assert
-#         self.assertTrue(torch.equal(adam.m[0], expected_moment))
-#         self.assertTrue(torch.equal(adam.v[0], expected_moment))
-#         self.assertEqual(adam.t, expected_t)
+        # Assert
+        self.assertTrue(torch.equal(adam.m[0], expected_moment))
+        self.assertTrue(torch.equal(adam.v[0], expected_moment))
+        self.assertEqual(adam.t, expected_t)
 
 
 # class TestAdamStep(unittest.TestCase):

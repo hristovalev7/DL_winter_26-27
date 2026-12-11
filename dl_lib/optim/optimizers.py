@@ -71,3 +71,29 @@ class RMSprop(Optimizer):
                 parameter -= self.lr * (
                     parameter.grad / (torch.sqrt(accumulator) + self.eps)
                 )
+
+
+class Adam(Optimizer):
+    def __init__(
+        self,
+        params: list[torch.Tensor],
+        lr: float,
+        beta1: float = 0.9,
+        beta2: float = 0.999,
+        eps: float = 1e-8,
+        weight_decay: float = 0.0,
+    ):
+        super().__init__(params, lr)
+        self.beta1 = beta1
+        self.beta2 = beta2
+        self.eps = eps
+        self.weight_decay = weight_decay
+        self.t = 0
+        self.m = []
+        self.v = []
+        for p in self.params:
+            self.m.append(torch.zeros_like(p))
+            self.v.append(torch.zeros_like(p))
+
+    def step(self) -> None:
+        pass
