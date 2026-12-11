@@ -5,11 +5,11 @@ from dl_lib.optim.optimizers import SGD, AdaGrad
 
 
 def f_ravine(x: torch.Tensor, y: torch.Tensor):
-    return 10 * x ** 2 + 0.1 * y ** 2
+    return 10 * x**2 + 0.1 * y**2
 
 
 def f(x: torch.Tensor):
-    return 0.5 * x ** 2
+    return 0.5 * x**2
 
 
 def first_part():
