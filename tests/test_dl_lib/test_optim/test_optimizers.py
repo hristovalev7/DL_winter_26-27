@@ -357,6 +357,20 @@ class TestAdamStep(unittest.TestCase):
         self.assertTrue(torch.allclose(adam.m[0], expected_m))
         self.assertTrue(torch.allclose(adam.v[0], expected_v))
 
+    # My test
+    def test_when_grad_is_none_then_param_is_skipped(self):
+        # Arrange
+        p = torch.tensor([3.0, 4.0], requires_grad=True)
+        expected = torch.tensor([3.0, 4.0])
+        adam = Adam([p], 0.1)
+
+        # Act
+        adam.step()
+
+        # Assert
+        self.assertTrue(torch.equal(p, expected))
+        self.assertIsNone(p.grad)
+
 
 # class TestAdamWStep(unittest.TestCase):
 #     def test_when_weight_decay_is_zero_then_matches_adams_update_exactly(self):
