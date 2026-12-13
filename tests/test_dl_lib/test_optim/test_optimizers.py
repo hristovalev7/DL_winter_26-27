@@ -5,8 +5,8 @@ import torch
 from dl_lib.optim.optimizers import (  # , AdaGrad, Adam, AdamW, RMSprop
     SGD,
     AdaGrad,
-    RMSprop,
     Adam,
+    RMSprop,
 )
 
 
