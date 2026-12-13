@@ -119,12 +119,14 @@ class AdamW(Adam):
     def step(self) -> None:
         self.t += 1
         for p, v, m in zip(self.params, self.v, self.m):
+            grad = p.grad
+            assert grad is not None
             with torch.no_grad():
                 m *= self.beta1
-                m += (1.0 - self.beta1) * p.grad
+                m += (1.0 - self.beta1) * grad
 
                 v *= self.beta2
-                v += (1.0 - self.beta2) * p.grad**2
+                v += (1.0 - self.beta2) * grad**2
 
                 m_hat = m / (1.0 - torch.pow(self.beta1, torch.tensor(self.t)))
                 v_hat = v / (1.0 - torch.pow(self.beta2, torch.tensor(self.t)))

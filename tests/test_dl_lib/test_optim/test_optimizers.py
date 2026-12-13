@@ -6,8 +6,8 @@ from dl_lib.optim.optimizers import (
     SGD,
     AdaGrad,
     Adam,
-    RMSprop,
     AdamW,
+    RMSprop,
 )
 
 
