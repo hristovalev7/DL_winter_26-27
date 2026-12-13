@@ -1,0 +1,51 @@
+import matplotlib.pyplot as plt
+import torch
+
+from dl_lib.optim.optimizer import Optimizer
+from dl_lib.optim.optimizers import Adam, RMSprop
+
+
+def f(x: torch.Tensor):
+    return 0.5 * x**2
+
+
+def run(optimizer: Optimizer, x: torch.Tensor, steps: int) -> list[tuple[float, int]]:
+    x_step_pairs = [(x[0].item(), 0)]
+    for step in range(1, steps):
+        optimizer.zero_grad()
+        f(x).backward()
+        with torch.no_grad():
+            grad = x.grad
+            assert grad is not None
+            grad.add_(torch.randn_like(grad))
+        optimizer.step()
+        x_step_pairs.append((x[0].item(), step))
+    return x_step_pairs
+
+
+def main():
+    x_adam = torch.tensor([5.0], requires_grad=True)
+    x_rms = torch.tensor([5.0], requires_grad=True)
+
+    adam = Adam([x_adam], 0.1)
+    rms = RMSprop([x_rms], 0.1)
+
+    adam_x_step_pairs = run(adam, x_adam, 100)
+    rms_x_step_pairs = run(rms, x_rms, 100)
+
+    adam_xs = [x for (x, _) in adam_x_step_pairs]
+    adam_steps = [step for (_, step) in adam_x_step_pairs]
+
+    rms_xs = [x for (x, _) in rms_x_step_pairs]
+    rms_steps = [step for (_, step) in rms_x_step_pairs]
+
+    print(f"RMSprop (noisy gradient) final x: {rms_xs[-1]}")
+    print(f"Adam (noisy gardient) final x: {adam_xs[-1]}")
+
+    plt.plot(adam_steps, adam_xs, label="Adam (noisy gradient)")
+    plt.plot(rms_steps, rms_xs, label="RMSprop (noisy gradient)")
+    plt.legend()
+    plt.xlabel("step")
+    plt.ylabel("x")
+
+    plt.show()
