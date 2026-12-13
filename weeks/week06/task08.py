@@ -59,6 +59,7 @@ def large_vs_small_second_moment():
 
 
 def main():
+    torch.manual_seed(42)
     x_adam = torch.tensor([5.0], requires_grad=True)
     x_rms = torch.tensor([5.0], requires_grad=True)
 
