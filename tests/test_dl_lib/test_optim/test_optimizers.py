@@ -229,20 +229,6 @@ class TestRMSpropInit(unittest.TestCase):
         for actual_accumulator, expected_accumulator in zip(actual, expected):
             self.assertTrue(torch.equal(actual_accumulator, expected_accumulator))
 
-    # My test
-    def test_when_grad_is_none_then_param_is_skipped(self):
-        # Arrange
-        p = torch.tensor([3.0, 4.0], requires_grad=True)
-        expected = torch.tensor([3.0, 4.0])
-        rms_prop = RMSprop([p], 0.1)
-
-        # Act
-        rms_prop.step()
-
-        # Assert
-        self.assertTrue(torch.equal(p, expected))
-        self.assertIsNone(p.grad)
-
 
 class TestRMSpropStep(unittest.TestCase):
     def test_when_called_then_accumulator_is_an_exponential_moving_average(self):
@@ -270,6 +256,20 @@ class TestRMSpropStep(unittest.TestCase):
 
         # Assert
         self.assertTrue(torch.allclose(p, expected, atol=1e-4))
+
+    # My test
+    def test_when_grad_is_none_then_param_is_skipped(self):
+        # Arrange
+        p = torch.tensor([3.0, 4.0], requires_grad=True)
+        expected = torch.tensor([3.0, 4.0])
+        rms_prop = RMSprop([p], 0.1)
+
+        # Act
+        rms_prop.step()
+
+        # Assert
+        self.assertTrue(torch.equal(p, expected))
+        self.assertIsNone(p.grad)
 
 
 class TestAdamInit(unittest.TestCase):
