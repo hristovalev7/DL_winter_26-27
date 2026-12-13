@@ -4,7 +4,7 @@ import numpy as np
 import torch
 
 from dl_lib.optim.optimizer import Optimizer
-from dl_lib.optim.optimizers import Adam, AdamW, SGD, AdaGrad, RMSprop
+from dl_lib.optim.optimizers import SGD, AdaGrad, Adam, AdamW, RMSprop
 
 
 def f(x: torch.Tensor) -> torch.Tensor:
