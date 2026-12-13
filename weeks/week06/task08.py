@@ -57,6 +57,9 @@ def large_vs_small_second_moment():
     plt.ylabel("p")
     plt.legend()
 
+    print(f"Adam (large gradient history) final p: {adam_large_xs[-1]}")
+    print(f"Adam (small gradient history) final p: {adam_small_xs[-1]}")
+
 
 def main():
     torch.manual_seed(42)
