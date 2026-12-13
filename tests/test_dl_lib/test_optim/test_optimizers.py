@@ -158,20 +158,6 @@ class TestAdaGradInit(unittest.TestCase):
         for actual_accumulator, expected_accumulator in zip(actual, expected):
             self.assertTrue(torch.equal(actual_accumulator, expected_accumulator))
 
-    # My test
-    def test_when_grad_is_none_then_param_is_skipped(self):
-        # Arrange
-        p = torch.tensor([3.0, 4.0], requires_grad=True)
-        expected = torch.tensor([3.0, 4.0])
-        ada_grad = AdaGrad([p], 0.1)
-
-        # Act
-        ada_grad.step()
-
-        # Assert
-        self.assertTrue(torch.equal(p, expected))
-        self.assertIsNone(p.grad)
-
 
 class TestAdaGradStep(unittest.TestCase):
     def test_when_called_then_accumulator_holds_squared_gradient(self):
@@ -199,6 +185,20 @@ class TestAdaGradStep(unittest.TestCase):
 
         # Assert
         self.assertTrue(torch.allclose(p, expected, atol=1e-4))
+
+    # My test
+    def test_when_grad_is_none_then_param_is_skipped(self):
+        # Arrange
+        p = torch.tensor([3.0, 4.0], requires_grad=True)
+        expected = torch.tensor([3.0, 4.0])
+        ada_grad = AdaGrad([p], 0.1)
+
+        # Act
+        ada_grad.step()
+
+        # Assert
+        self.assertTrue(torch.equal(p, expected))
+        self.assertIsNone(p.grad)
 
 
 class TestRMSpropInit(unittest.TestCase):
