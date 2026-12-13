@@ -1,5 +1,3 @@
-from cmath import isclose
-
 import torch
 
 from dl_lib.optim.optimizer import Optimizer
