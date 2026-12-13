@@ -113,3 +113,21 @@ class Adam(Optimizer):
                 v_hat = v / (1.0 - torch.pow(self.beta2, torch.tensor(self.t)))
 
                 p -= self.lr * (m_hat / (torch.sqrt(v_hat) + self.eps))
+
+
+class AdamW(Adam):
+    def step(self) -> None:
+        self.t += 1
+        for p, v, m in zip(self.params, self.v, self.m):
+            with torch.no_grad():
+                m *= self.beta1
+                m += (1.0 - self.beta1) * p.grad
+
+                v *= self.beta2
+                v += (1.0 - self.beta2) * p.grad**2
+
+                m_hat = m / (1.0 - torch.pow(self.beta1, torch.tensor(self.t)))
+                v_hat = v / (1.0 - torch.pow(self.beta2, torch.tensor(self.t)))
+
+                p -= self.lr * (m_hat / (torch.sqrt(v_hat) + self.eps))
+                p -= self.lr * self.weight_decay * p
